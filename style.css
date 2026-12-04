@@ -1,20 +1,19 @@
-:root{--bg:#fafaf8;--fg:#1a1a1a;--muted:#5a5a5a;--accent:#1f5f4a;--line:#e3e3de}
-@media (prefers-color-scheme:dark){:root{--bg:#121412;--fg:#ecece8;--muted:#a8a8a2;--accent:#6fc2a3;--line:#2a2d2a}}
+:root{--bg:#F7F4EC;--fg:#12252B;--muted:#3F5258;--accent:#0B6E7A;--line:#CFC7B4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-var.woff2) format("woff2")}
 main{max-width:680px;margin:0 auto;padding:56px 16px}
-h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px;letter-spacing:-.03em}
 h2{font-size:1.15rem;margin:36px 0 8px}
 .muted{color:var(--muted)}
 a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 footer{max-width:680px;margin:0 auto;padding:24px 16px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-
 h3{font-size:1rem;margin:22px 0 6px}
 section{margin:0 0 8px}
 #jarvis{margin-top:48px;padding-top:8px;border-top:1px solid var(--line)}
 footer p{margin:0 0 4px}
 footer a{display:inline-block;padding:12px 0}
-
 .links{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}
 .links span{display:none}
 footer p.links a{padding:12px 0}
