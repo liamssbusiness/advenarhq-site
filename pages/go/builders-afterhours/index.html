@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advenar</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="data:,">
+<script>
+(function(){
+  var L=["a", "b"], key='adv_split_builders-afterhours', pick=null;
+  try{pick=localStorage.getItem(key)}catch(e){}
+  if(L.indexOf(pick)<0){pick=L[Math.floor(Math.random()*L.length)];try{localStorage.setItem(key,pick)}catch(e){}}
+  location.replace('../../lp/builders-afterhours/'+pick+'/'+location.search+location.hash);
+})();
+</script></head>
+<body><p><a href="../../lp/builders-afterhours/a/">Continue</a></p></body></html>
