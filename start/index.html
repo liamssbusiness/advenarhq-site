@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  v11 lander (draft, noindex). Meant for links now and Meta ads later.
+  URL params the page already reads and passes on with the lead (app.js, first 80 characters each):
+    utm_source, utm_medium, utm_campaign, utm_content, utm_term, ref, fbclid, gclid
+  Example: /?utm_source=facebook&utm_medium=paid_social&utm_campaign=pool-lander&utm_content=ad-a
+  Test switch: add ?worker=local and nothing is sent anywhere (see the inline script after config.js).
+-->
+<title>Where your next pool job comes in | Advenar</title>
+<meta name="description" content="A free 30 minute call with Liam, the founder of Advenar in Tempe. We check your website and Google listing and tell you where we would start. For pool builders and pool service companies.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F0E4">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Where your next pool job comes in | Advenar">
+<meta property="og:description" content="A free 30 minute call with Liam, the founder of Advenar in Tempe. We check your website and Google listing and tell you where we would start.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://advenarhq.com/start/assets/img/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>document.documentElement.className='js';if(location.protocol!=='file:'){(function(l){l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='assets/fonts/big-shoulders-var.woff2';document.head.appendChild(l)})(document.createElement('link'))}</script>
+<link rel="stylesheet" href="assets/css/plan.css">
+</head>
+
+<body data-page="lp" data-page-id="pool-lander" data-variant="v11-lander" data-trade="pool builder" data-company="" data-website="">
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Drawing parts, drawn once and placed on both layouts (wide for a desk or tablet, tall for a phone). The equipment is the leak page's, unchanged. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+  <pattern id="pat-conc" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#F6F0E4"/>
+    <path d="M5.2 2.2l1.7 2.8H3.5z" fill="none" stroke="#0B1B33" stroke-width=".6"/>
+    <circle cx="1.8" cy="3" r=".7" fill="#0B1B33"/><circle cx="8.6" cy="9" r=".7" fill="#0B1B33"/><circle cx="10.4" cy="4.2" r=".5" fill="#0B1B33"/><circle cx="3.8" cy="9.6" r=".5" fill="#0B1B33"/>
+  </pattern>
+  <pattern id="pat-earth" width="30" height="12" patternUnits="userSpaceOnUse">
+    <path d="M1 10l6-7M5 10l6-7M9 10l6-7M18 3l6 7M22 3l6 7" fill="none" stroke="#0B1B33" stroke-width=".8" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="wtr-lines" width="12" height="6" patternUnits="userSpaceOnUse">
+    <rect width="12" height="6" fill="#E1E7E8"/>
+    <path d="M0 3.5H12" fill="none" stroke="#0B1B33" stroke-opacity=".34" stroke-width=".8"/>
+  </pattern>
+
+  <g id="eq-pump">
+    <rect class="o" x="2" y="68" width="110" height="8"/>
+    <rect class="o" x="80" y="56" width="24" height="12"/>
+    <rect class="o" x="6" y="22" width="30" height="46" rx="3"/>
+    <path class="o" d="M3 22Q21 2 39 22z"/>
+    <rect class="o" x="2" y="19" width="38" height="5" rx="2"/>
+    <path class="o2" d="M15 11.5h12"/>
+    <rect class="hid" x="12" y="30" width="18" height="30"/>
+    <rect class="o" x="0" y="31" width="6" height="14"/>
+    <rect class="o" x="36" y="30" width="6" height="16"/>
+    <circle class="o" cx="58" cy="38" r="18"/>
+    <circle class="o2" cx="58" cy="38" r="7"/>
+    <rect class="o" x="51" y="10" width="14" height="12"/>
+    <rect class="o" x="76" y="18" width="30" height="40" rx="4"/>
+    <path class="o2" d="M82 22v32M87 22v32M92 22v32M97 22v32"/>
+    <path class="o" d="M106 24q6 14 0 28"/>
+    <rect class="o" x="84" y="12" width="14" height="7" rx="2"/>
+  </g>
+  <g id="eq-filter">
+    <path class="o" d="M13 140l4-12h36l4 12z"/>
+    <path class="o" d="M7 118V30Q7 0 35 0Q63 0 63 30v88q0 10-10 10H17q-10 0-10-10z"/>
+    <rect class="o" x="4" y="58" width="62" height="7" rx="2"/>
+    <rect class="o" x="64" y="56" width="5" height="11" rx="1"/>
+    <rect class="o" x="0" y="29" width="8" height="14"/>
+    <rect class="o" x="62" y="95" width="8" height="14"/>
+    <path class="o2" d="M13 32Q15 11 33 6.5M57.5 30v22"/>
+    <rect class="o2" x="29" y="122" width="12" height="6"/>
+  </g>
+  <g id="eq-gauge">
+    <rect class="o" x="17" y="34" width="6" height="12"/>
+    <rect class="o" x="13" y="45" width="14" height="6"/>
+    <circle class="o" cx="20" cy="18" r="16"/>
+    <circle class="o2" cx="20" cy="18" r="12.5"/>
+    <path class="o2" d="M13.3 24.7l-2.1 2.1M10.5 18h-3M13.3 11.3l-2.1-2.1M20 8.5v-3M26.7 11.3l2.1-2.1M29.5 18h3M26.7 24.7l2.1 2.1"/>
+  </g>
+  <g id="eq-heater">
+    <path class="o" d="M26 12l5-12h26l5 12z"/>
+    <rect class="o" x="6" y="12" width="76" height="92" rx="3"/>
+    <rect class="o" x="12" y="104" width="10" height="8"/><rect class="o" x="66" y="104" width="10" height="8"/>
+    <rect class="o2" x="13" y="20" width="30" height="22" rx="2"/>
+    <circle class="o2" cx="22" cy="31" r="5"/><path class="o2" d="M22 31l3-3"/>
+    <rect class="o2" x="31" y="27" width="8" height="5"/>
+    <path class="o2" d="M13 51h62M13 58h62M13 89h62M13 96h62M77 16v84"/>
+    <rect class="o" x="0" y="67" width="7" height="14"/><rect class="o" x="81" y="67" width="7" height="14"/>
+  </g>
+  <g id="eq-union">
+    <rect class="o" x="0" y="3.5" width="5" height="17"/><rect class="o" x="17" y="3.5" width="5" height="17"/>
+    <rect class="o" x="4.5" y="1" width="13" height="22" rx="2"/>
+    <path class="o2" d="M8 3.5v17M11 3.5v17M14 3.5v17"/>
+  </g>
+  <!-- a ball valve, handle in line with the pipe: open -->
+  <g id="eq-valve">
+    <rect class="o" x="13" y="6" width="4" height="8"/>
+    <rect class="o" x="4" y="1" width="22" height="6" rx="2"/>
+    <circle class="o" cx="15" cy="24" r="11"/>
+    <path class="o2" d="M9 24h12M15 24v6"/>
+  </g>
+  <g id="eq-return">
+    <rect class="o" x="-3" y="2" width="6" height="16"/>
+    <circle class="o" cx="5" cy="10" r="5"/>
+    <path class="o2" d="M13 6h7M14 10h10M13 14h7"/>
+  </g>
+  <g id="eq-level">
+    <path class="o2" d="M-6-9h12l-6 8z"/>
+    <path class="o2" d="M-8 4h16M-5 7.5h10"/>
+  </g>
+
+  <!-- WIDE layout: three supply lines come in from the left, each through an open valve, run through the pump, the filter and the heater, and fill the pool on the right -->
+  <g id="w-pipes">
+    <path d="M-104 232H262V432H-104"/>
+    <path d="M-104 322H342"/>
+    <path d="M398 300V256H476"/>
+    <path d="M538 322H592"/>
+    <path d="M676 322H712V412H748"/>
+  </g>
+  <g id="w-art">
+    <rect class="earth" x="284" y="360" width="448" height="12"/>
+    <rect class="conc" x="732" y="360" width="16" height="120"/>
+    <use href="#w-pipes" class="pw"/>
+    <use href="#w-pipes" class="pb"/>
+    <rect class="wtr" x="748" y="378" width="314" height="92"/>
+    <use href="#w-pipes" class="pf"/>
+    <rect class="conc" x="326" y="360" width="372" height="12"/>
+    <path class="oh" d="M284 360H326M698 360H720"/>
+    <rect class="o" x="720" y="353" width="36" height="7"/>
+    <path class="o2" d="M748 378H1062"/>
+    <use href="#eq-level" x="1012" y="378"/>
+    <path class="o2" d="M732 470h40l6-8l8 16l6-8h270"/>
+    <use href="#eq-return" x="748" y="402"/>
+    <use href="#eq-valve" x="185" y="208"/>
+    <use href="#eq-valve" x="185" y="298"/>
+    <use href="#eq-valve" x="185" y="408"/>
+    <use href="#eq-union" x="296" y="310"/>
+    <use href="#eq-pump" x="340" y="284"/>
+    <use href="#eq-filter" x="470" y="220"/>
+    <use href="#eq-gauge" x="485" y="170"/>
+    <use href="#eq-heater" x="590" y="248"/>
+    <use href="#eq-union" x="554" y="310"/>
+    <path class="ar" d="M434 250.5l16 5.5l-16 5.5zM706.5 380l5.5 16l5.5-16z"/>
+    <g transform="translate(505 188)"><g class="needle"><path d="M0 3V-10.5"/><circle r="2.2"/></g></g>
+  </g>
+
+  <!-- TALL layout, 360 by 324: the three supply lines on top, down the right side, back through the pump and the filter into the pool on the left -->
+  <g id="t-pipes">
+    <path d="M-2 38H350V279.600H342"/>
+    <path d="M-2 88H350"/>
+    <path d="M-2 138H350"/>
+    <path d="M297.600 260V226.800H238"/>
+    <path d="M190 279.600H150"/>
+  </g>
+  <g id="t-art">
+    <rect class="conc" x="140" y="180" width="14" height="134"/>
+    <rect class="conc" x="-2" y="300" width="156" height="14"/>
+    <use href="#t-pipes" class="pw"/>
+    <use href="#t-pipes" class="pb"/>
+    <rect class="wtr" x="-2" y="188" width="142" height="112"/>
+    <use href="#t-pipes" class="pf"/>
+    <rect class="conc" x="176" y="310" width="186" height="12"/>
+    <rect class="o" x="132" y="173" width="40" height="7"/>
+    <path class="o2" d="M-2 188H140"/>
+    <use href="#eq-level" x="112" y="188"/>
+    <path class="o2" d="M8 178v30l-6 6l12 10l-6 6v62"/>
+    <use href="#eq-return" transform="translate(140 269.600) scale(-1 1)"/>
+    <use href="#eq-valve" transform="translate(284 18.800) scale(.8)"/>
+    <use href="#eq-valve" transform="translate(284 68.800) scale(.8)"/>
+    <use href="#eq-valve" transform="translate(284 118.800) scale(.8)"/>
+    <use href="#eq-pump" transform="translate(344 249.200) scale(-.8 .8)"/>
+    <use href="#eq-filter" transform="translate(242 198) scale(-.8 .8)"/>
+    <use href="#eq-gauge" transform="translate(198 158) scale(.8)"/>
+    <path class="ar" d="M344.500 180l5.500 16l5.500-16zM276 221.300l-16 5.500l16 5.500zM178 274.100l-16 5.500l16 5.500z"/>
+    <g transform="translate(214 172.400) scale(.8)"><g class="needle"><path d="M0 3V-10.5"/><circle r="2.2"/></g></g>
+  </g>
+
+  <!-- the red pencil ring: one loop that overshoots where the pencil lifted -->
+  <path id="ring-d" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+</defs>
+</svg>
+
+<div class="sheet">
+
+<header class="top">
+  <img class="top__logo" src="assets/img/advenar-lockup-on-light.svg" alt="Advenar" width="271" height="92">
+  <p class="top__for">For Phoenix pool builders and pool service companies</p>
+</header>
+
+<main id="main">
+
+<!-- 1. What this is, who runs the call, one button. The drawing shows the three ways in. -->
+<section class="hero" aria-labelledby="top-h">
+  <h1 id="top-h">Find where your<br class="br-m"> next<br class="br-d"> pool job<br class="br-m"> comes in.</h1>
+
+  <div class="hero__offer">
+    <p class="lede">Websites, Google profile fixes, ads and follow-up on new requests, for pool builders and pool service companies. Start with a 30 minute call with Liam, the founder of Advenar in Tempe. We check your website and Google listing and tell you where we would start.</p>
+    <button type="button" class="btn" data-cta="hero"><span class="btn__t" data-cta-label>Book a call</span></button>
+    <noscript><p class="nojs">This button needs JavaScript. You can also email <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a>.</p></noscript>
+    <p class="hero__fine"><b>Free.</b> No pressure on the first call.</p>
+    <p class="hero__line">Want to hear it first? Tap to call <a href="tel:+18777110006" class="nw">877-711-0006</a>. It is our automated line, and calls are recorded.</p>
+  </div>
+
+  <figure class="pad">
+    <svg class="draw draw--wide" viewBox="-104 160 1166 320" role="img" aria-label="A pool equipment pad drawn as the way new work comes in. Three supply lines, marked Google search, Google Maps, and Facebook and Instagram, each with an open valve circled in red, run through the pump, the filter and the heater into one pool on the right, marked new calls.">
+      <use href="#w-art"/>
+      <path class="ar ar--in" d="M100 226.500l16 5.500l-16 5.500zM100 316.500l16 5.500l-16 5.500zM100 426.500l16 5.500l-16 5.500z"/>
+      <text class="stop on-w" x="1040" y="446" text-anchor="end">NEW CALLS</text>
+      <text class="lab" x="-84" y="210">GOOGLE SEARCH</text>
+      <text class="lab" x="-84" y="300">GOOGLE MAPS</text>
+      <text class="lab" x="-84" y="376">FACEBOOK AND</text>
+      <text class="lab" x="-84" y="406">INSTAGRAM</text>
+      <path class="ring ring--a" transform="translate(200 226) scale(1.2)" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+      <path class="ring ring--b" transform="translate(200 316) scale(1.2)" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+      <path class="ring ring--c" transform="translate(200 426) scale(1.2)" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+    </svg>
+
+    <svg class="draw draw--tall" viewBox="0 0 360 324" role="img" aria-label="A pool equipment pad drawn as the way new work comes in. Three supply lines, marked Google search, Google Maps, and Facebook and Instagram, each with an open valve circled in red, run through the pump and the filter into one pool, marked new calls.">
+      <use href="#t-art"/>
+      <path class="ar ar--in" d="M226 32.500l16 5.500l-16 5.500zM226 82.500l16 5.500l-16 5.500zM226 132.500l16 5.500l-16 5.500z"/>
+      <text class="stop on-w" x="20" y="258">NEW CALLS</text>
+      <text class="lab" x="12" y="23">GOOGLE SEARCH</text>
+      <text class="lab" x="12" y="73">GOOGLE MAPS</text>
+      <text class="lab" x="12" y="123">FACEBOOK AND INSTAGRAM</text>
+      <path class="ring ring--a" transform="translate(296 32) scale(.82)" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+      <path class="ring ring--b" transform="translate(296 82) scale(.82)" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+      <path class="ring ring--c" transform="translate(296 132) scale(.82)" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+    </svg>
+  </figure>
+
+  <!-- VSL SLOT (hidden). Fills with: the 60 to 90 second founder video (FUNNEL-PLAN row 4, VSL-SCRIPTS.md), captioned. Remove `hidden` only when the video file exists. -->
+  <div class="vsl" hidden>
+    <p class="vsl__k">A short video from Liam</p>
+    <div class="vsl__frame" role="img" aria-label="Video slot"></div>
+  </div>
+
+  <!-- PROOF STRIP (hidden). Fills with: real partner or client results, only after the partner's written yes, labelled "Partner results. Different industry." Nothing goes here until then. -->
+  <div class="proof" hidden>
+    <p class="proof__k">Results from partners</p>
+    <p class="proof__v">Filled in later.</p>
+  </div>
+</section>
+
+<!-- 2. The three red rings, in his words, each with what we set up in one line -->
+<section class="leaks" aria-labelledby="ways-h">
+  <h2 id="ways-h">Three places a homeowner finds you.</h2>
+  <ol class="leaks__list">
+    <li class="leak">
+      <div class="leak__name">
+        <svg class="draw leak__mark" viewBox="-40 -30 80 64" aria-hidden="true" focusable="false"><path class="pw" d="M-40 8H40"/><path class="pf" d="M-40 8H40"/><use href="#eq-valve" x="-15" y="-16"/><use href="#ring-d" class="ring ring--still" y="1"/></svg>
+        <h3>Google search</h3>
+      </div>
+      <p class="leak__scene">A homeowner types &ldquo;pool builders near me&rdquo; on a Sunday night and calls one of the names on the screen.</p>
+      <div class="leak__fix">
+        <p class="leak__k">We set up</p>
+        <p class="leak__v">Ads on Google in the cities you serve, with a call button.</p>
+      </div>
+    </li>
+    <li class="leak">
+      <div class="leak__name">
+        <svg class="draw leak__mark" viewBox="-40 -30 80 64" aria-hidden="true" focusable="false"><path class="pw" d="M-40 8H40"/><path class="pf" d="M-40 8H40"/><use href="#eq-valve" x="-15" y="-16"/><use href="#ring-d" class="ring ring--still" y="1"/></svg>
+        <h3>Google Maps</h3>
+      </div>
+      <p class="leak__scene">Before they call, they look you up on Google Maps, read your reviews and tap through to your website.</p>
+      <div class="leak__fix">
+        <p class="leak__k">We set up</p>
+        <p class="leak__v">Your Google listing cleaned up, and a website built for phones with an easy way to ask for a quote.</p>
+      </div>
+    </li>
+    <li class="leak">
+      <div class="leak__name">
+        <svg class="draw leak__mark" viewBox="-40 -30 80 64" aria-hidden="true" focusable="false"><path class="pw" d="M-40 8H40"/><path class="pf" d="M-40 8H40"/><use href="#eq-valve" x="-15" y="-16"/><use href="#ring-d" class="ring ring--still" y="1"/></svg>
+        <h3>Facebook and Instagram</h3>
+      </div>
+      <p class="leak__scene">Not everyone is searching yet. A homeowner scrolls Instagram after dinner and sees a backyard you built.</p>
+      <div class="leak__fix">
+        <p class="leak__k">We set up</p>
+        <p class="leak__v">Ads that ask for a quote, shown only where your crews work.</p>
+      </div>
+    </li>
+    <li class="leak">
+      <div class="leak__name">
+        <svg class="draw leak__mark" viewBox="-40 -30 80 64" aria-hidden="true" focusable="false"><path class="pw" d="M-40 8H40"/><path class="pf" d="M-40 8H40"/><use href="#eq-valve" x="-15" y="-16"/></svg>
+        <h3>When they reach out</h3>
+      </div>
+      <p class="leak__scene">The call comes in while you are on a job site, or a quote request lands at night.</p>
+      <div class="leak__fix">
+        <p class="leak__k">We set up</p>
+        <p class="leak__v">Phone answering that picks up when nobody else can and sends you a summary, and a quick first reply by email to quote requests.</p>
+      </div>
+    </li>
+  </ol>
+  <p class="leaks__after">You see every ad before it runs, and the ads run in your own ad account. Advenar sets these up after the call, only if you want them.</p>
+
+  <!-- DEMO SLOT (hidden). Fills with: the Lumina pool company demo, a made-up company, not a client. Set the real URL in href, then remove `hidden`, only after Liam publishes the demo. No data-cta on purpose: it is not a booking button. -->
+  <div class="demo" hidden>
+    <p class="demo__k">Sample company. Demo data.</p>
+    <h3>See how a pool company&rsquo;s phone gets answered.</h3>
+    <p class="demo__v">A demo in your browser, built on a made-up pool company. It is not a client.</p>
+    <a class="btn btn--light demo__btn" href="#lumina-demo-pending" data-demo="lumina-pool-builder"><span class="btn__t">Try the demo</span></a>
+  </div>
+
+  <!-- DEMO CALL SLOT (hidden). Fills with: a 60 to 90 second recording of a demo call to the 877 line, captioned, labelled "Recording of a demo call". Not recorded yet. -->
+  <div class="callslot" hidden>
+    <p class="callslot__k">Recording of a demo call</p>
+  </div>
+</section>
+
+<!-- 2b. The weekly page: the one thing we can show today -->
+<section class="week" aria-labelledby="week-h">
+  <h2 id="week-h">One page a week: ad cost next to pools signed.</h2>
+  <div class="week__txt">
+    <p>We have no client results to show you yet. So here is the blank page you would get.</p>
+    <p>Every week, one page: what you paid for the ads, the calls and quote requests that came in, how many of the calls from the ads got picked up, and the jobs you marked signed, with what each one sold for.</p>
+    <p><b>A job counts when you mark it signed. We do not guess.</b> Before your ads run, this page is blank. A week with nothing signed says so.</p>
+  </div>
+
+  <figure class="wk" aria-label="A sample weekly page. Every line is blank on purpose.">
+    <p class="wk__stamp"><span>Sample.</span> <span>Blank on purpose.</span></p>
+    <p class="wk__head">Your week</p>
+    <div class="wk__paid">
+      <p class="wk__k">What you paid</p>
+      <p class="wk__row"><span>Ads</span><span class="wk__blank"><i>$</i></span></p>
+    </div>
+    <div class="wk__paid">
+      <p class="wk__k">What came in</p>
+      <p class="wk__row"><span>Calls and quote requests</span><span class="wk__blank"></span></p>
+      <p class="wk__row"><span>Ad calls picked up</span><span class="wk__blank wk__blank--s"></span><span class="wk__of">of</span><span class="wk__blank wk__blank--s"></span></p>
+    </div>
+    <p class="wk__k wk__k--signed">Signed this week</p>
+    <div class="wk__card">
+      <div class="wk__frames">
+        <div class="wk__frame"><b>Before</b><span>your photo</span></div>
+        <div class="wk__frame"><b>After</b><span>your photo</span></div>
+      </div>
+      <p class="wk__sold"><span class="wk__soldk">Sold for</span> <span class="wk__soldv"><i>$</i><em></em><svg class="wk__ring" viewBox="-40 -30 80 60" aria-hidden="true" focusable="false"><use href="#ring-d" class="ring ring--still"/></svg></span></p>
+    </div>
+    <figcaption class="wk__cap">Your job. Your number.</figcaption>
+  </figure>
+</section>
+
+
+<!-- 3. What happens on the call, what he gets, when price comes up -->
+<section class="call" aria-labelledby="call-h">
+  <h2 id="call-h">30 minutes. Then you decide.</h2>
+  <ol class="steps">
+    <li class="step">
+      <span class="step__n" aria-hidden="true">1</span>
+      <h3>The call</h3>
+      <p>30 minutes with Liam. You can join from your phone. We look at your Google listing, your website on a phone and any ads you run today, and at who picks up when a new call comes in. The check is free.</p>
+    </li>
+    <li class="step">
+      <span class="step__n" aria-hidden="true">2</span>
+      <h3>The plan</h3>
+      <p>If there is a fit, you get a one page plan after the call. It says what we would fix first, and why, before anything is built.</p>
+    </li>
+    <li class="step">
+      <span class="step__n" aria-hidden="true">3</span>
+      <h3>The price</h3>
+      <p>Price comes on a second call, in writing, only if you want to hear it.</p>
+    </li>
+  </ol>
+  <div class="call__go">
+    <button type="button" class="btn" data-cta="steps"><span class="btn__t" data-cta-label>Book a call</span></button>
+    <noscript><p class="nojs">Email <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a> to book.</p></noscript>
+  </div>
+</section>
+
+<!-- 4. Who takes the call. The one dark band on the page. -->
+<section class="liam" aria-labelledby="liam-h">
+  <figure class="liam__say">
+    <blockquote class="liam__q">
+      <p>&ldquo;If there is nothing worth fixing, I will tell you on the call.&rdquo;</p>
+    </blockquote>
+    <figcaption class="liam__sig">Liam, founder of Advenar</figcaption>
+  </figure>
+  <div class="liam__who">
+    <h2 id="liam-h">Liam takes the call himself.</h2>
+    <p>Before Advenar, Liam ran a pressure washing business for about four years, so he knows what a service company looks like when the phone, the crews and the customers are all pulling at once.</p>
+    <p>Advenar is new. You would be one of the first pool companies we run ads for. That is why the ad account stays yours and you see the numbers every week.</p>
+  </div>
+  <div class="liam__close">
+    <p class="liam__bring">Bring your website and your phone. We start there.</p>
+    <button type="button" class="btn btn--light" data-cta="last"><span class="btn__t" data-cta-label>Book a call</span></button>
+    <p class="liam__fine">The call is free.</p>
+    <noscript><p class="nojs">Email <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a> to book.</p></noscript>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__brand"><img src="assets/img/advenar-lockup-on-light.svg" alt="Advenar" width="271" height="92"></p>
+  <p class="foot__addr">Advenar, 789 E Lemon St, Tempe, AZ 85281</p>
+  <p class="foot__links foot__links--row"><a href="tel:+18777110006" class="nw">877-711-0006</a> <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a></p>
+  <p class="foot__links foot__links--row"><a href="https://advenarhq.com/privacy/">Privacy Policy</a> <a href="https://advenarhq.com/terms/">Terms</a></p>
+  <p class="foot__stamp"><span>Good for one</span> <span>30 minute call.</span></p>
+  <p class="foot__line">877-711-0006 is our automated line. Calls are recorded.</p>
+</footer>
+
+</div><!-- /sheet -->
+
+<!-- Phone only: the button follows once the first one is out of sight -->
+<div class="dock" id="dock" hidden>
+  <button type="button" class="btn btn--sm" data-cta="dock"><span class="btn__t" data-cta-label>Book a call</span></button>
+  <a class="btn btn--sm btn--ghost" href="tel:+18777110006"><span class="btn__t">Call the line</span></a>
+</div>
+
+<!-- POP-UP, STEP 2 -->
+<dialog id="qdlg" aria-labelledby="qh" class="slip">
+  <div id="qpanel" class="slip__in">
+    <form id="step2form" novalidate>
+      <header class="slip__head">
+        <ol class="slip__steps" aria-label="Step 2 of 3">
+          <li class="is-done"><b>1</b><span>You</span></li>
+          <li aria-current="step"><b>2</b><span>Your company</span></li>
+          <li><b>3</b><span>Pick a time</span></li>
+        </ol>
+      </header>
+      <h2 id="qh">A few quick questions</h2>
+      <p class="slip__fine">Takes about a minute. Then you pick a time.</p>
+      <div class="fld">
+        <label for="business">Company name</label>
+        <input type="text" id="business" name="business" autocomplete="organization" maxlength="120" value="" enterkeyhint="next">
+        <div class="err" id="err-business" role="alert"></div>
+      </div>
+      <div class="fld">
+        <label for="q1">About how many people are on your sales team?</label>
+        <select id="q1" data-q="q1" data-req="1"><option value="">Choose one</option><option>Just me</option><option>2 to 3</option><option>4 to 8</option><option>More than 8</option></select>
+        <div class="err" id="err-q1" role="alert"></div>
+      </div>
+      <div class="fld">
+        <label for="q2">Which of these costs you the most right now?</label>
+        <select id="q2" data-q="q2" data-req="1"><option value="">Choose one</option><option>Calls nobody picks up</option><option>Slow replies to website requests</option><option>Quotes that do not get followed up</option><option>Software that does not share information</option><option>Not enough new calls</option><option>Not sure yet</option><option>None of these</option></select>
+        <div class="err" id="err-q2" role="alert"></div>
+      </div>
+      <div class="fld">
+        <label for="q3">About how big is the company each year?</label>
+        <select id="q3" data-q="q3" data-req="1"><option value="">Choose one</option><option>Under $1M</option><option>$1M to $3M</option><option>$3M to $10M</option><option>Over $10M</option><option>Prefer not to say</option></select>
+        <div class="err" id="err-q3" role="alert"></div>
+      </div>
+      <button type="submit" class="btn btn--full" id="step2submit">Continue to pick a time</button>
+      <button type="button" class="linkbtn" id="skipq">Skip the questions and pick a time</button>
+    </form>
+  </div>
+  <div id="donepanel" class="slip__in slip__done hidden" tabindex="-1">
+    <header class="slip__head">
+      <ol class="slip__steps" aria-label="Step 3 of 3">
+        <li class="is-done"><b>1</b><span>You</span></li>
+        <li class="is-done"><b>2</b><span>Your company</span></li>
+        <li aria-current="step"><b>3</b><span>Pick a time</span></li>
+      </ol>
+    </header>
+    <p class="stamp" aria-hidden="true">Form done</p>
+    <h2>Last step</h2>
+    <p id="doneNote">Taking you to the calendar. If nothing happens, use the button below.</p>
+    <a class="btn btn--full" id="bookBtn" href="https://api.leadconnectorhq.com/widget/bookings/advenar-intro-call">Pick a time</a>
+  </div>
+</dialog>
+
+<!-- POP-UP, STEP 1 -->
+<dialog id="fdlg" aria-labelledby="fh" class="slip">
+  <div class="slip__in">
+    <header class="slip__head">
+      <ol class="slip__steps" aria-label="Step 1 of 3">
+        <li aria-current="step"><b>1</b><span>You</span></li>
+        <li><b>2</b><span>Your company</span></li>
+        <li><b>3</b><span>Pick a time</span></li>
+      </ol>
+      <button type="button" class="slip__x" id="fclose"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.500 1.500l11 11M12.500 1.500l-11 11"/></svg>Close</button>
+    </header>
+    <h2 id="fh">Book a call</h2>
+    <p class="slip__terms">30 minutes with Liam. No pressure on the first call. No obligation. Price in writing on a second call, only if you want it.</p>
+    <form id="step1" novalidate>
+      <div class="fld">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required enterkeyhint="next" autocapitalize="words" spellcheck="false">
+        <div class="err" id="err-name" role="alert"></div>
+      </div>
+      <div class="fld">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required enterkeyhint="next" autocapitalize="off" spellcheck="false">
+        <div class="err" id="err-email" role="alert"></div>
+      </div>
+      <div class="fld">
+        <label for="phone">Cell phone</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" required enterkeyhint="done">
+        <div class="err" id="err-phone" role="alert"></div>
+      </div>
+      <div class="agree">
+        <input id="sms_consent" name="sms_consent" type="checkbox">
+        <label for="sms_consent" id="smsConsentText">I agree to get text messages from Advenar at this number about my request. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="https://advenarhq.com/privacy/#texts">Privacy policy</a> and <a href="https://advenarhq.com/terms/">Terms</a>.</label>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="company_site">Company site</label><input id="company_site" name="company_site" type="text" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn btn--full" id="step1submit">Next, a few quick questions</button>
+      <p class="slip__fine slip__fine--end">About a minute. Then you pick a time on a calendar.</p>
+    </form>
+  </div>
+</dialog>
+
+<script src="assets/js/config.js"></script>
+<!-- Test switch: ?worker=local blanks both endpoints, so the page sends nothing anywhere (app.js only logs to the console). config.js stays byte for byte. -->
+<script>if(/[?&]worker=local(&|$)/.test(location.search)&&window.ADV_CONFIG){window.ADV_CONFIG.FORM_ENDPOINT='REPLACE-ME-local';window.ADV_CONFIG.EVENT_ENDPOINT='REPLACE-ME-local';}</script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/plan.js"></script>
+</body>
+</html>

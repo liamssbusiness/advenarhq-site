@@ -1,0 +1,471 @@
+/* Advenar, the simple page. Same paper, ink, type and stamp as the plan set, with the drafting costume taken off.
+   Faces: Big Shoulders (display), Libre Franklin (text), Martian Mono condensed (lettering on the drawing). All OFL, see assets/fonts. */
+
+@font-face{font-family:"Big Shoulders";src:url("../fonts/big-shoulders-var.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url("../fonts/libre-franklin-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url("../fonts/martian-mono-cond-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#F6F0E4;
+  --paper-lit:#FCF9F1;
+  --paper-shade:#ECE4D2;
+  --ink:#0B1B33;
+  --ink-2:#3B4658;
+  --rule:rgba(11,27,51,.22);
+  --rule-inv:rgba(246,240,228,.34);
+  --water:#6DD6E0;
+  --water-deep:#087888;
+  --water-tint:#DDF1F3;
+  --dye:#C2203F;
+
+  /* until the display face arrives a phone shows its own condensed bold, so the headline keeps its line breaks */
+  --display:"Big Shoulders","HelveticaNeue-CondensedBold","Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
+  --text:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  --expo:cubic-bezier(.19,1,.22,1);
+  --slide:cubic-bezier(.32,.72,0,1);
+  /* one light, top left, navy tinted. The small one is the first three layers of the large one, the smallest (a filter, for the cut out thumbnails) its first two offsets. */
+  --shadow:1px 1px 1px rgba(11,27,51,.05),2px 3px 5px rgba(11,27,51,.06),5px 9px 16px rgba(11,27,51,.07),12px 22px 44px rgba(11,27,51,.09);
+  --shadow-sm:1px 1px 1px rgba(11,27,51,.05),2px 3px 5px rgba(11,27,51,.06),5px 9px 16px rgba(11,27,51,.07);
+  --shadow-xs:drop-shadow(1px 1px 1px rgba(11,27,51,.10)) drop-shadow(2px 3px 4px rgba(11,27,51,.10));
+
+  --gut:16px;
+  --frame:8px;
+  --gap:20px;
+}
+@media (min-width:760px){:root{--gut:32px;--frame:24px;--gap:24px}}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light;scrollbar-color:var(--ink) var(--paper-shade)}
+body{
+  margin:0;color:var(--ink);background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .043 0 0 0 0 .106 0 0 0 0 .2 0 0 0 .34 -.115'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  font:400 1rem/1.55 var(--text);font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+}
+@media (min-width:760px){html{font-size:17px}}
+::selection{background:var(--water);color:var(--ink)}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--water-deep);outline-offset:3px}
+.hidden{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nw{white-space:nowrap}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+[hidden]{display:none!important}
+
+.skip{position:absolute;left:var(--frame);top:-80px;z-index:20;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--ink);color:var(--paper);font:600 1rem/1 var(--text);text-decoration:none}
+.skip:focus{top:var(--frame)}
+
+/* the mono face, capitals, only in three places: the line by the logo, the drawing, the small "The fix" tag */
+.top__for,.leak__k,.liam__sig{font-family:var(--mono);font-weight:500;font-size:13px;line-height:1.4;letter-spacing:.07em;text-transform:uppercase}
+
+/* ---------- the sheet: one navy frame around the page ---------- */
+.sheet{position:relative;width:calc(100% - var(--frame)*2);max-width:1536px;margin:var(--frame) auto;border:2px solid var(--ink);overflow-x:clip}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px var(--gut) 8px;border-bottom:1.5px solid var(--ink)}
+.top__logo{width:124px;margin-left:-7px;flex:none}
+.top__for{max-width:17em;text-align:right;color:var(--ink-2)}
+/* small phones: the line by the logo holds to two lines */
+@media (max-width:389px){.top__for{font-size:11.5px;letter-spacing:.04em}}
+@media (max-width:359px){.top__logo{width:104px}.top__for{font-size:11px;letter-spacing:.02em;max-width:none}}
+@media (max-width:339px){.top__for{font-size:10.5px}}
+@media (min-width:760px){
+  .top{padding:10px var(--gut) 10px}
+  .top__logo{width:150px;margin-left:-8px}
+  .top__for{max-width:none}
+}
+
+/* ---------- buttons: sentence case, the text face ---------- */
+.btn{
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:56px;padding:0 24px;border:1.5px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);
+  font:600 1rem/1.15 var(--text);letter-spacing:0;text-decoration:none;text-align:center;cursor:pointer;
+  transition:color 160ms ease 40ms,background-color 200ms ease 60ms,transform 150ms ease-out;-webkit-tap-highlight-color:transparent;
+}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--water);transform:scaleY(0);transform-origin:50% 100%;transition:transform 220ms var(--expo)}
+.btn::after{content:"";flex:none;width:22px;height:10px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M15 .8L20.500 5L15 9.200' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M15 .8L20.500 5L15 9.200' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform 220ms var(--expo)}
+.btn__t{display:block}
+@media (hover:hover){
+  .btn:hover{color:var(--ink);background-color:var(--water)}
+  .btn:hover::before{transform:scaleY(1)}
+  .btn:hover::after{transform:translateX(4px)}
+}
+.btn:focus-visible{outline-offset:4px}
+.btn:active{transform:scale(.97);color:var(--ink);background-color:var(--water-tint)}
+.btn:active::before{transform:scaleY(1);background:var(--water-tint)}
+.btn--sm{min-height:48px;padding-inline:18px}
+.btn--full{display:flex;width:100%}
+.fld+.btn--full{margin-top:16px}
+.btn--light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.nojs{margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.nojs a{font-weight:600;color:inherit}
+@media (max-width:359px){.btn{padding-inline:14px;gap:8px}}
+/* without scripts a button that opens the form would do nothing: the first one stays with its email line, the others step out for theirs */
+html:not(.js) .btn[data-cta]:not([data-cta="hero"]){display:none}
+
+/* ---------- 1. the hero ---------- */
+.hero{padding:18px var(--gut) 0}
+/* a phone: three lines, broken by meaning. The size is the largest at which "between first call" fits the sheet. */
+h1{font-size:clamp(38px,calc((100vw - 52px)/6.200),64px);line-height:.96;letter-spacing:-.018em;font-variation-settings:"opsz" 72}
+/* the crossbar of the t ran into the w of "between": that one pair is opened by hand */
+.kt{letter-spacing:.016em}
+.br-d{display:none}
+@media (max-width:339px){h1 br{display:none}}
+.lede{margin-top:12px;font-size:1rem;line-height:1.45;letter-spacing:-.005em;max-width:34em}
+.hero__offer .btn{display:flex;width:100%;margin-top:16px}
+.hero__fine{margin-top:10px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.hero__fine b{font-weight:700;color:var(--ink)}
+
+/* the drawing: on a phone it runs from frame line to frame line */
+.pad{margin:22px calc(var(--gut)*-1) 0;border-top:1.5px solid var(--ink)}
+.draw{width:100%;height:auto;overflow:hidden;--ln:var(--ink);--bg:var(--paper);--wt:var(--water);--pc:url(#pat-conc);--pe:url(#pat-earth)}
+.pad .draw{background:var(--paper)}
+.draw--wide{display:none}
+
+/* linework */
+.o{fill:var(--bg);stroke:var(--ln);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.o2{fill:none;stroke:var(--ln);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.oh{fill:none;stroke:var(--ln);stroke-width:2.4}
+.hid{fill:none;stroke:var(--ln);stroke-width:1;stroke-dasharray:3 2.5}
+.conc{fill:var(--pc);stroke:var(--ln);stroke-width:1.6}
+.earth{fill:var(--pe)}
+.wtr{fill:var(--wt)}
+.pw{fill:none;stroke:var(--ln);stroke-width:13;stroke-linejoin:round}
+.pb{fill:none;stroke:var(--bg);stroke-width:10;stroke-linejoin:round}
+.pf{fill:none;stroke:var(--wt);stroke-width:10;stroke-linejoin:round}
+.ar{fill:var(--ln)}
+.lead{fill:none;stroke:var(--ln);stroke-width:1.2;stroke-linecap:round}
+.drop{fill:var(--wt);stroke:var(--ln);stroke-width:1.3}
+.needle{transform:rotate(42deg)}
+.needle path{fill:none;stroke:var(--ln);stroke-width:1.8;stroke-linecap:round}
+.needle circle{fill:var(--ln)}
+/* red means one thing on this page: a leak. A pencil ring, a little heavier than the ink. */
+.ring{fill:none;stroke:var(--dye);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* lettering on the drawing: the two ends of the lead in the display face, the three leaks in mono. A halo of paper (or water) keeps each word off the lines. */
+.stop{font:700 26px/1 var(--display);letter-spacing:.04em;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.lab{font:600 16px/1 var(--mono);letter-spacing:.04em;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.on-w{stroke:var(--wh,var(--wt))}
+/* the narrowest phones show the drawing a little smaller, so its lettering is set a little larger */
+@media (max-width:359px){.draw--tall .lab{font-size:17px}}
+
+/* ---------- 2. three places a lead leaks ---------- */
+.leaks,.call{padding:56px var(--gut) 60px;border-top:1.5px solid var(--ink)}
+.leaks{margin-top:0;padding-top:40px}
+h2{font-size:clamp(36px,9.4vw,64px);line-height:1;letter-spacing:-.012em;font-variation-settings:"opsz" 72}
+.leaks__list{margin-top:26px;border-top:1px solid var(--ink)}
+.leak{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0 24px;border-bottom:1px solid var(--ink)}
+.leak__name{display:flex;align-items:center;gap:12px}
+.leak__mark{flex:none;width:72px;height:auto}
+.leak__name h3{font-size:34px;line-height:1;letter-spacing:-.005em}
+.leak__scene{font-size:1.0625rem;line-height:1.5;max-width:34em}
+/* paper is what happens today, navy is what we would set up */
+.leak__fix{align-self:start;padding:14px 16px 16px;background:var(--ink);color:var(--paper)}
+.leak__k{color:#B7CBD4}
+.leak__v{margin-top:4px;font:700 26px/1.08 var(--display);letter-spacing:.005em}
+.leak__demo{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-inv);font-size:15px;line-height:1.4;color:#DCE3E6}
+.leak__tel{display:inline-flex;align-items:center;min-height:48px;font:700 36px/1 var(--display);letter-spacing:.02em;color:var(--paper);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+@media (hover:hover){.leak__tel:hover{color:#B7CBD4}}
+.leak__fix :focus-visible{outline-color:#B7CBD4}
+.leak__honest{font-size:14px;color:#C9D3D9}
+.leaks__after{margin-top:20px;font-size:1.0625rem;line-height:1.45;color:var(--ink-2);max-width:34em}
+
+/* ---------- 3. the call, in three steps ---------- */
+.steps{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;position:relative}
+.step{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:start;align-content:start}
+.step__n{position:relative;z-index:1;grid-row:1/3;display:grid;place-items:center;width:56px;height:56px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);font:700 30px/1 var(--display);font-variant-numeric:lining-nums}
+.step h3{font-size:30px;line-height:1;padding-top:12px}
+.step p{margin-top:8px;max-width:34em}
+/* a phone: a short length of pipe runs from one numeral down to the next */
+.step:not(:last-child)::after{content:"";position:absolute;left:23px;top:56px;bottom:-26px;width:10px;background:#BCCFD7;border-inline:1.5px solid var(--ink)}
+.call__go{margin-top:32px}
+.call__go .btn{display:flex;width:100%}
+
+/* ---------- 4. Liam: the one dark band ---------- */
+.liam{padding:56px var(--gut) 56px;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.liam :focus-visible{outline-color:#B7CBD4}
+.liam__q p{font:700 clamp(36px,10.4vw,76px)/1.02 var(--display);letter-spacing:-.01em;font-variation-settings:"opsz" 72;text-indent:0;text-wrap:balance}
+/* the open quote hangs a little into the margin only where the band has room for it */
+@media (min-width:760px){.liam__q p{text-indent:-.18em}}
+.liam__sig{display:flex;align-items:center;gap:12px;margin-top:18px;color:#B7CBD4}
+.liam__sig::before{content:"";width:28px;height:1px;background:currentColor}
+.liam__who h2{font-size:clamp(28px,7.6vw,40px);line-height:1.04}
+.liam__who p{margin-top:12px;font-size:1.0625rem;line-height:1.55;color:#DCE3E6;max-width:34em}
+.liam__bring{font:700 clamp(30px,8.4vw,46px)/1.04 var(--display);letter-spacing:-.005em;text-wrap:balance}
+.liam__close .btn{display:flex;width:100%;margin-top:22px}
+.liam__fine{margin-top:10px;font-size:15px;line-height:1.4;color:#DCE3E6}
+.liam .nojs{color:#C9D3D9}
+
+/* ---------- footer: the facts, and the one stamp ---------- */
+.foot{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:22px var(--gut) 28px;border-top:2px solid var(--ink)}
+.foot__brand img{width:150px;margin:-8px 0 -4px -8px}
+.foot__addr{padding:8px 0 4px;line-height:1.4}
+.foot__links{display:flex;flex-direction:column;align-items:flex-start}
+.foot__links--row{flex-direction:row;flex-wrap:wrap;column-gap:28px}
+.foot__links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600}
+@media (hover:hover){.foot__links a:hover{color:var(--water-deep)}}
+.foot__stamp{justify-self:start;margin-top:16px;padding:9px 14px 8px;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px;font:700 20px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2.5deg)}
+.foot__stamp span{display:block}
+
+/* ---------- phone dock: the button only ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--paper-lit);border-top:2px solid var(--ink);box-shadow:0 -6px 18px rgba(11,27,51,.12);transform:translateY(105%);transition:transform 300ms var(--expo)}
+.dock.is-on{transform:none}
+.dock .btn{flex:1}
+@media (min-width:760px){.dock{display:none!important}}
+
+/* ---------- the form slips (unchanged from the plan set) ---------- */
+dialog.slip{width:min(540px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain;border:2px solid var(--ink);border-radius:0;background:var(--paper-lit);color:var(--ink);box-shadow:var(--shadow)}
+dialog.slip::backdrop{background:rgba(11,27,51,.64)}
+.slip__in{padding:0 22px 24px}
+.slip__in:focus{outline:none}
+.slip__head{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin:0 -22px 18px;padding-left:22px;border-bottom:1.5px solid var(--ink);background:var(--paper)}
+.slip__steps{display:flex;align-items:center;gap:8px;min-width:0;font:600 14px/1 var(--text);color:var(--ink-2)}
+.slip__steps li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.slip__steps li+li::before{content:"";width:14px;height:1px;background:var(--ink-2)}
+.slip__steps b{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--ink-2);border-radius:50%;font:700 13px/1 var(--text);font-variant-numeric:lining-nums}
+.slip__steps [aria-current] {color:var(--ink)}
+.slip__steps [aria-current] b{background:var(--ink);border-color:var(--ink);color:var(--paper-lit)}
+.slip__steps .is-done b{border-color:var(--water-deep);color:var(--water-deep)}
+.slip__steps li:not([aria-current]) span{display:none}
+@media (min-width:600px){.slip__steps li:not([aria-current]) span{display:inline}}
+.slip__x{display:inline-flex;align-items:center;gap:8px;align-self:stretch;min-height:46px;padding:0 18px;border:0;border-left:1.5px solid var(--ink);background:none;font:600 14px/1 var(--text);cursor:pointer;transition:background-color 150ms ease}
+.slip__x svg{fill:none;stroke:currentColor;stroke-width:1.6}
+@media (hover:hover){.slip__x:hover{background:var(--water)}}
+.slip__x:focus-visible{outline-offset:-4px}
+.slip h2{font-size:40px;line-height:1.02}
+.slip__terms{margin:10px 0 18px;max-width:34em}
+.slip__fine{margin:8px 0 16px;color:var(--ink-2)}
+.slip__fine--end{margin:12px 0 0;text-align:center;font-size:14px}
+.fld{position:relative;margin-top:-1.5px;padding:8px 12px 6px;border:1.5px solid var(--ink);background:var(--paper-lit);transition:background-color 150ms ease}
+.fld:first-of-type{margin-top:0}
+.fld label{display:block;font-size:14px;line-height:1.3;font-weight:600;color:var(--ink-2)}
+.fld input,.fld select{display:block;width:100%;min-height:32px;margin:0;padding:1px 0;border:0;border-radius:0;outline:0;background:transparent;color:var(--ink);font:400 1rem/1.4 var(--text);caret-color:var(--water-deep);-webkit-appearance:none;appearance:none}
+.fld select{padding-right:28px;cursor:pointer;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6l6-6' fill='none' stroke='%230B1B33' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center no-repeat}
+.fld select:invalid,.fld select option[value=""]{color:var(--ink-2)}
+.fld:focus-within{z-index:1;background:var(--water-tint);box-shadow:inset 0 0 0 1.5px var(--water-deep)}
+.fld:has([aria-invalid="true"]){z-index:2;border-color:var(--dye);box-shadow:inset 0 0 0 1px var(--dye)}
+.fld:has([aria-invalid="true"]):focus-within{background:var(--water-tint);box-shadow:inset 0 0 0 2.5px var(--dye)}
+.err{min-height:15px;font-size:14px;line-height:1.1;font-weight:600;color:var(--dye)}
+.err:not(:empty)::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--dye);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.agree{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:16px 0 18px}
+.agree input{width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper-lit) center/14px no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer;transition:background-color 150ms ease}
+.agree input:checked{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.500l3.400 3.500L12 3.500' fill='none' stroke='%23F6F0E4' stroke-width='2'/%3E%3C/svg%3E")}
+.agree label{font-size:13px;line-height:1.5;color:var(--ink-2);cursor:pointer}
+.agree a{color:var(--ink);font-weight:600}
+@media (hover:hover){.agree a:hover{color:var(--water-deep)}}
+.linkbtn{display:block;width:100%;min-height:48px;margin-top:6px;padding:0;border:0;background:none;font-size:1rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
+@media (hover:hover){.linkbtn:hover{color:var(--water-deep)}}
+.slip__done{text-align:left}
+.slip__done .slip__head{margin-bottom:26px}
+.slip__done h2{margin-top:18px}
+.slip__done p{margin:10px 0 20px}
+.stamp{display:inline-block;margin:0!important;padding:8px 14px 7px;border:2px solid var(--water-deep);outline:1px solid var(--water-deep);outline-offset:2px;color:var(--water-deep);font:800 20px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg)}
+@media (max-width:599px){
+  dialog.slip{width:100%;margin:auto 0 0;border-width:2px 0 0;max-height:calc(100dvh - 20px)}
+  .slip__in{padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+  .slip__head{margin-inline:-16px;padding-left:16px}
+  /* the longest answer of question 2 has to show in full on a 390 phone. 16px is the floor that keeps an iPhone from zooming. */
+  .fld{padding-inline:10px}
+  .fld select{letter-spacing:-.012em;padding-right:20px;background-position:right 0 center}
+}
+@media (max-width:374px){.fld select{font-size:15px}}
+
+/* ---------- a tablet and up: the wide drawing ---------- */
+@media (min-width:760px){
+  .hero{padding-top:26px}
+  h1{font-size:clamp(56px,7vw,104px)}
+  .br-m{display:none}
+  .br-d{display:inline}
+  .hero__offer{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:center;margin-top:16px}
+  .hero__offer noscript{grid-column:1/-1;order:3}
+  .lede{grid-column:1/-1;font-size:1.0625rem;max-width:36em;margin-top:0}
+  .hero__offer .btn{display:inline-flex;width:auto;margin-top:18px}
+  .hero__fine{margin-top:18px}
+  .pad{margin:28px 0 0;border:1px solid var(--ink)}
+  .draw--wide{display:block}
+  .draw--tall{display:none}
+  /* the lettering is set in units of the drawing: larger units where the drawing is shown smaller */
+  .draw--wide .lab{font-size:27px;stroke-width:6px}
+  .draw--wide .stop{font-size:44px;stroke-width:7px}
+  .leaks,.call{padding:72px var(--gut) 80px}
+  .leaks{padding-top:64px}
+  .liam{padding:72px var(--gut) 72px}
+}
+@media (min-width:1100px){
+  .draw--wide .lab{font-size:19px;stroke-width:5px}
+  .draw--wide .stop{font-size:36px;stroke-width:6px}
+}
+
+/* ---------- a desk: twelve columns ---------- */
+@media (min-width:900px){
+  .leak{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding:28px 0 30px}
+  .leak__name{grid-column:1/5}
+  .leak__mark{width:84px}
+  .leak__name h3{font-size:40px}
+  .leak__scene{grid-column:5/9;padding-top:8px}
+  .leak__fix{grid-column:9/13}
+  .leak__v{font-size:30px}
+
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-top:36px}
+  .step{grid-template-columns:minmax(0,1fr)}
+  .step__n{grid-row:auto}
+  .step h3{padding-top:18px}
+  .step:not(:last-child)::after{content:none}
+  /* a desk: one run of pipe joins the three numerals, left to right */
+  .steps::before{content:"";position:absolute;top:23px;left:28px;right:calc((100% - 2*var(--gap))/3 - 28px);height:10px;background:#BCCFD7;border-block:1.5px solid var(--ink)}
+  .call__go .btn{display:inline-flex;width:auto}
+
+  .liam{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:48px}
+  .liam__say{grid-column:1/-1}
+  .liam__who{grid-column:1/7}
+  .liam__close{grid-column:8/13;align-self:end}
+  .liam__close .btn{display:inline-flex;width:auto}
+
+  .foot{grid-template-columns:auto minmax(0,1.3fr) auto auto auto;align-items:center;column-gap:40px;padding-block:22px}
+  .foot__addr{padding:0;max-width:none}
+  .foot__stamp{margin:0;justify-self:end}
+}
+@media (min-width:1240px){
+  .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+  h1{grid-column:1/9;font-size:clamp(80px,6.6vw,104px)}
+  .hero__offer{grid-column:9/13;display:block;margin-top:0;padding-bottom:6px}
+  .lede{font-size:1.125rem}
+  .hero__offer .btn{display:flex;width:100%;margin-top:18px}
+  .hero__fine{margin-top:10px;padding-bottom:0}
+  .pad{grid-column:1/-1}
+}
+
+/* ---------- motion: one load, then it stays ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes slip-in{from{opacity:0;transform:translateY(12px) scale(.985)}}
+@keyframes slip-up{from{transform:translateY(100%)}}
+/* the pencil goes round each leak once */
+@keyframes pencil{from{stroke-dasharray:202 202;stroke-dashoffset:202}to{stroke-dasharray:202 202;stroke-dashoffset:0}}
+/* a drop swells at the union and settles where it hangs */
+@keyframes drip{0%{opacity:0;transform:translateY(-7px) scale(.35)}55%{opacity:1;transform:translateY(-4px) scale(1)}100%{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  /* the load plays once. plan.js adds .settled when it has played, so a resize or a reflow can never play it again. Without scripts the drawing is simply finished. */
+  .js:not(.settled) h1{animation:rise 420ms var(--expo) backwards}
+  .js:not(.settled) .hero__offer{animation:rise 380ms var(--expo) 100ms backwards}
+  .js:not(.settled) .pad .ring{animation:pencil 460ms cubic-bezier(.4,0,.2,1) backwards}
+  .js:not(.settled) .pad .ring--a{animation-delay:300ms}
+  .js:not(.settled) .pad .ring--b{animation-delay:500ms}
+  .js:not(.settled) .pad .ring--c{animation-delay:700ms}
+  .js:not(.settled) .pad :is(.drop--a,.drop--b,.drop--c){transform-box:fill-box;transform-origin:50% 0;animation:drip 380ms var(--expo) backwards}
+  .js:not(.settled) .pad .drop--a{animation-delay:650ms}
+  .js:not(.settled) .pad .drop--b{animation-delay:850ms}
+  .js:not(.settled) .pad .drop--c{animation-delay:1050ms}
+  dialog.slip[open]{animation:slip-in 260ms var(--expo) backwards}
+  dialog.slip[open]::backdrop{animation:fade 200ms ease-out backwards}
+  @media (max-width:599px){dialog.slip[open]{animation:slip-up 500ms var(--slide) backwards}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media print{.dock,.skip{display:none!important}.sheet{margin:0}}
+
+/* ===== COLOUR STUDY B: DRAFTER'S WATER (as at the end of the plan set's plan.css) ===== */
+/* water drawn the way a drafter draws it: a pale blue grey wash near the paper's value with fine ink water lines; pipes are navy outline with a light tint inside */
+:root{--water:#C5D5DB;--water-deep:#2E5568;--water-tint:#E6ECEC}
+.draw{--wt:#C3D4DB;--wa:url(#wtr-lines);--wh:#E1E7E8}
+.wtr{fill:var(--wa,var(--wt))}
+.on-w{stroke:var(--wh,var(--wt))}
+.drop,.pud{fill:#D2DEE2}
+/* B, finish pass: the light sheet's pipe tint one step darker, so the lead's run is easy to follow */
+.draw{--wt:#BCCFD7}
+
+/* ===== THE LEAD GEN PAGE (v10-leadgen): the same pad, water coming in ===== */
+/* Red still means "look here". On this page it circles the three open valves where new calls come in. There are no drops: nothing leaks here. */
+/* after the rings are drawn, the flow arrows on the three supply lines step once toward the pool, then stop */
+@keyframes nudge{from{opacity:0;transform:translateX(-10px)}}
+@media (prefers-reduced-motion:no-preference){
+  .js:not(.settled) .pad .ar--in{animation:nudge 360ms var(--expo) 1000ms backwards}
+}
+
+/* ---------- v10-ads: the sample weekly page (section 2) and the demo block ---------- */
+.week{padding:48px var(--gut) 56px;border-top:1.5px solid var(--ink)}
+.week__txt{margin-top:18px;max-width:34em;display:grid;gap:12px;font-size:1.0625rem;line-height:1.5}
+.week__txt b{font-weight:700}
+.wk{position:relative;margin:30px 0 0;padding:22px 16px 18px;background:var(--paper-lit);border:1.5px solid var(--ink);box-shadow:var(--shadow-sm);max-width:560px}
+.wk__stamp{position:absolute;top:-16px;right:10px;margin:0;padding:6px 10px 5px;background:var(--paper);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px;font:700 16px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;transform:rotate(2.5deg)}
+.wk__stamp span{display:block}
+.wk__head{font:700 34px/1 var(--display);letter-spacing:.01em;text-transform:uppercase;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.wk__k{margin-top:16px;font:700 15px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.wk__row{display:flex;align-items:baseline;gap:12px;margin-top:10px;font-size:1.0625rem}
+.wk__row>span:first-child{flex:none}
+.wk__blank{flex:1;min-width:48px;height:1.1em;border-bottom:1.5px solid var(--ink);font:700 20px/1 var(--display)}
+.wk__blank--s{flex:0 0 56px}
+.wk__blank i{font-style:normal}
+.wk__of{flex:none}
+.wk__k--signed{margin-top:26px}
+.wk__card{margin-top:12px}
+.wk__frames{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.wk__frame{position:relative;height:120px;display:grid;place-content:center;justify-items:center;gap:4px;border:1px solid var(--ink);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(11,27,51,.07) 9px 10px)}
+.wk__frame::before,.wk__frame::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--ink)}
+.wk__frame::before{top:-5px;left:-5px;border-right:0;border-bottom:0}
+.wk__frame::after{bottom:-5px;right:-5px;border-left:0;border-top:0}
+.wk__frame b{font:700 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.wk__frame span{font-size:14px;color:var(--ink-2)}
+.wk__sold{display:flex;align-items:baseline;gap:14px;margin-top:20px;padding:0 6px}
+.wk__soldk{white-space:nowrap;font:700 clamp(34px,9.4vw,64px)/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.wk__soldv{position:relative;flex:none;display:flex;align-items:baseline;gap:6px;font:700 clamp(34px,9.4vw,64px)/1 var(--display)}
+.wk__soldv i{font-style:normal}
+.wk__soldv em{width:3em;height:1em;border-bottom:2.5px solid var(--ink)}
+.wk__ring{position:absolute;left:8%;top:50%;width:112%;height:200%;transform:translateY(-52%);overflow:visible;pointer-events:none}
+.wk__ring .ring{fill:none}
+.wk__cap{margin-top:16px;font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.demo{margin-top:36px;padding:20px 16px 22px;background:var(--ink);color:var(--paper);max-width:560px}
+.demo__k{font-family:var(--mono);font-weight:500;font-size:13px;line-height:1.4;letter-spacing:.07em;text-transform:uppercase;color:#B7CBD4}
+.demo h3{margin-top:8px;font-size:34px;line-height:1.02}
+.demo__v{margin-top:8px;font-size:1rem;line-height:1.45;color:#DCE3E6}
+.demo__btn{margin-top:16px;display:flex;width:100%}
+.demo :focus-visible{outline-color:#B7CBD4}
+.liam__who p+p{margin-top:12px}
+@media (min-width:760px){
+  .week{padding:64px var(--gut) 72px}
+  .wk{padding:26px 28px 22px}
+  .wk__frames{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wk__frame{height:150px}
+}
+@media (min-width:900px){
+  .week{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+  .week h2{grid-column:1/-1}
+  .week__txt{grid-column:1/6}
+  .wk{grid-column:6/13;margin-top:18px;max-width:none}
+  .demo{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--gap);align-items:center;max-width:none}
+  .demo__k,.demo h3,.demo__v{grid-column:1}
+  .demo__btn{grid-column:2;grid-row:1/4;margin-top:0;width:auto}
+}
+
+.nb{white-space:nowrap}
+@media (min-width:760px){.nb{white-space:normal}}
+
+.demo[hidden]{display:none !important}
+
+/* ---------- v11-lander: 877 line, and the hidden slots (shown only when `hidden` is removed) ---------- */
+.hero__line{margin-top:10px;font-size:15px;line-height:1.45;color:var(--ink-2);max-width:34em}
+.hero__line a{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:24px}
+.foot__line{font-size:14px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+.vsl,.proof,.callslot{margin-top:28px;max-width:560px}
+.vsl__k,.proof__k,.callslot__k{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.vsl__frame{margin-top:8px;aspect-ratio:16/9;border:1.5px solid var(--ink);background:var(--paper)}
+.foot__line{grid-column:1/-1}
+.btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.dock{gap:8px}
+.dock .btn--ghost{flex:0 0 auto;padding-inline:16px}
+@media (min-width:760px){.foot__line{margin-top:6px}}

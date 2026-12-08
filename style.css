@@ -1,17 +1,28 @@
-:root{--bg:#F7F4EC;--fg:#12252B;--muted:#3F5258;--accent:#0B6E7A;--line:#CFC7B4}
+/* Privacy and terms pages. Same paper, ink and type as the home page. Text on those pages is unchanged. */
+@font-face{font-family:"Big Shoulders";src:url(/fonts/big-shoulders-var.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/fonts/libre-franklin-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--bg:#F6F0E4;--fg:#0B1B33;--muted:#3B4658;--accent:#0B1B33;--line:rgba(11,27,51,.22);--water:#6DD6E0;--water-deep:#087888}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-var.woff2) format("woff2")}
-main{max-width:680px;margin:0 auto;padding:56px 16px}
-h1{font-size:2rem;line-height:1.15;margin:0 0 12px;letter-spacing:-.03em}
-h2{font-size:1.15rem;margin:36px 0 8px}
+html{color-scheme:light;scrollbar-color:#0B1B33 #ECE4D2}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--water);color:var(--fg)}
+main{max-width:720px;margin:20px auto;padding:40px 24px 56px;border:2px solid var(--fg);background:#FCF9F1}
+@media (max-width:759px){main{margin:8px;padding:28px 16px 40px}}
+h1{font:800 clamp(44px,10vw,64px)/.98 "Big Shoulders","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:24px 0 12px}
+h2{font:700 30px/1.05 "Big Shoulders","Arial Narrow",sans-serif;margin:40px 0 8px;padding-top:16px;border-top:1.5px solid var(--fg)}
+h3{font:700 24px/1.1 "Big Shoulders","Arial Narrow",sans-serif;margin:28px 0 6px}
 .muted{color:var(--muted)}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-footer{max-width:680px;margin:0 auto;padding:24px 16px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-h3{font-size:1rem;margin:22px 0 6px}
+a{color:var(--fg);text-decoration-thickness:1px;text-underline-offset:.2em;font-weight:600}
+a:hover{color:var(--water-deep)}
+:focus-visible{outline:2.5px solid var(--water-deep);outline-offset:3px}
+/* the Book a call link at the top carries inline styles; these bring it into the same button shape as the home page */
+main>p.muted:first-child a[href="/#book"]{border-radius:2px!important;background:var(--fg)!important;color:#F6F0E4!important;min-height:44px;display:inline-flex!important;align-items:center}
+main>p.muted:first-child a[href="/#book"]:hover{background:var(--water)!important;color:var(--fg)!important}
+ul{padding-left:1.2em}
+li{margin:0 0 6px}
+footer{max-width:720px;margin:0 auto;padding:20px 24px 48px;color:var(--muted);font-size:.9rem}
 section{margin:0 0 8px}
-#jarvis{margin-top:48px;padding-top:8px;border-top:1px solid var(--line)}
+#jarvis{margin-top:48px;padding-top:8px;border-top:1.5px solid var(--fg)}
 footer p{margin:0 0 4px}
 footer a{display:inline-block;padding:12px 0}
 .links{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}

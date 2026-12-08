@@ -2,559 +2,474 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advenar | Custom growth and customer relationship systems for pool companies</title>
-<meta name="description" content="Custom growth and customer relationship systems for pool companies, built around how your company runs. Book a 30 minute growth audit.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Advenar | Websites and Ads for Phoenix Pool Companies</title>
+<meta name="description" content="Advenar builds your pool company website and Google profile, runs your Facebook and Instagram ads, and sends a weekly page of what you spent and what came back.">
 <link rel="canonical" href="https://advenarhq.com/">
-<meta name="google-site-verification" content="LvRriBv9AGdQGcJjyQWlwdbdey4lKKfT8lF2ekquXtw">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F6F0E4">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Advenar HQ">
+<meta property="og:title" content="Advenar | Get found by Phoenix pool customers">
+<meta property="og:description" content="A website, a Google profile and Facebook and Instagram ads for Phoenix pool companies. One page each week shows what you spent and what came back.">
+<meta property="og:image" content="https://advenarhq.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Advenar: A full calendar of pool estimates you didn't have to chase.">
 <meta property="og:url" content="https://advenarhq.com/">
-<meta property="og:title" content="Advenar | Custom growth and customer relationship systems for pool companies">
-<meta property="og:description" content="Custom growth and customer relationship systems for pool companies, built around how your company runs. Book a 30 minute growth audit.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://advenarhq.com/img/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script>window.ADVENAR_WORKER_URL = 'https://advenar-audit.advenarhq.workers.dev';</script>
-<script src="form.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://advenarhq.com/#org","name":"Advenar","alternateName":["Advenar HQ","AdvenarHQ"],"url":"https://advenarhq.com/","logo":"https://advenarhq.com/favicon.svg","description":"Advenar builds custom growth and customer relationship systems for pool companies.","telephone":"+18777110006","email":"liam@advenarhq.com","founder":{"@type":"Person","name":"Liam"},"address":{"@type":"PostalAddress","addressLocality":"Tempe","addressRegion":"AZ","addressCountry":"US"},"areaServed":{"@type":"Country","name":"United States"}},{"@type":"WebSite","@id":"https://advenarhq.com/#website","url":"https://advenarhq.com/","name":"Advenar HQ","publisher":{"@id":"https://advenarhq.com/#org"}}]}</script>
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/big-shoulders-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+<script>document.documentElement.className='js';</script>
+<script src="draft.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://advenarhq.com/#org","name":"Advenar","alternateName":["Advenar HQ"],"url":"https://advenarhq.com/","logo":"https://advenarhq.com/favicon.svg","description":"Advenar builds pool company websites and Google profiles, runs Facebook and Instagram ads, and sends a weekly page of what you spent and what came back.","telephone":"+18777110006","email":"liam@advenarhq.com","areaServed":{"@type":"City","name":"Phoenix"},"address":{"@type":"PostalAddress","addressLocality":"Tempe","addressRegion":"AZ","addressCountry":"US"}}</script>
 </head>
-<body class="theme-b">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Drawing parts, drawn once. Same equipment and pencil ring as the v11 lander. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+  <pattern id="pat-conc" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#F6F0E4"/>
+    <path d="M5.2 2.2l1.7 2.8H3.5z" fill="none" stroke="#0B1B33" stroke-width=".6"/>
+    <circle cx="1.8" cy="3" r=".7" fill="#0B1B33"/><circle cx="8.6" cy="9" r=".7" fill="#0B1B33"/><circle cx="10.4" cy="4.2" r=".5" fill="#0B1B33"/><circle cx="3.8" cy="9.6" r=".5" fill="#0B1B33"/>
+  </pattern>
+  <pattern id="wtr-lines" width="12" height="6" patternUnits="userSpaceOnUse">
+    <rect width="12" height="6" fill="#DDF1F3"/>
+    <path d="M0 3.5H12" fill="none" stroke="#0B1B33" stroke-opacity=".3" stroke-width=".8"/>
+  </pattern>
+  <g id="eq-valve">
+    <rect class="o" x="13" y="6" width="4" height="8"/>
+    <rect class="o" x="4" y="1" width="22" height="6" rx="2"/>
+    <circle class="o" cx="15" cy="24" r="11"/>
+    <path class="o2" d="M9 24h12M15 24v6"/>
+  </g>
+  <g id="eq-union">
+    <rect class="o" x="0" y="3.5" width="5" height="17"/><rect class="o" x="17" y="3.5" width="5" height="17"/>
+    <rect class="o" x="4.5" y="1" width="13" height="22" rx="2"/>
+    <path class="o2" d="M8 3.5v17M11 3.5v17M14 3.5v17"/>
+  </g>
+  <g id="eq-gauge">
+    <rect class="o" x="17" y="34" width="6" height="12"/>
+    <rect class="o" x="13" y="45" width="14" height="6"/>
+    <circle class="o" cx="20" cy="18" r="16"/>
+    <circle class="o2" cx="20" cy="18" r="12.5"/>
+    <path class="o2" d="M13.3 24.7l-2.1 2.1M10.5 18h-3M13.3 11.3l-2.1-2.1M20 8.5v-3M26.7 11.3l2.1-2.1M29.5 18h3M26.7 24.7l2.1 2.1"/>
+  </g>
+  <path id="ring-d" d="M-31-4C-29-24 28-27 33-4C36 18-22 25-32 6C-35-6-22-20-4-22"/>
+</defs>
+</svg>
+
+<div class="sheet">
+
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Advenar<small>Growth systems for pool companies</small></a>
-    <a class="btn btn--sm" href="#book">Book your growth audit</a>
-  </div>
+  <a class="top__logo" href="#main"><img src="img/advenar-lockup-on-light.svg" alt="Advenar" width="271" height="92"></a>
+  <p class="top__for">For Phoenix pool builders and pool service companies</p>
+  <a class="btn btn--sm top__btn" href="#book"><span>Book a call</span></a>
 </header>
 
 <main id="main">
 
-<section class="hero" id="top" aria-labelledby="h1">
-  <div class="wrap hero-grid">
-   <div>
-    <p class="eyebrow">Custom growth and customer relationship systems for pool companies</p>
-    <h1 id="h1">Your pool leads answered fast, followed up and tracked from first call to <em>signed job</em>.</h1>
-    <p class="lede">Built so new leads get a fast reply, quotes are followed up until there is an answer, and you can see each job from first call to final payment.</p>
-    <a class="btn" href="#book">Book your 30 minute growth audit</a>
-    <p class="fine">Built for pool builders and larger pool service companies with a team. Prefer to talk first? <a href="tel:+18777110006">Call 877-711-0006</a>. Our phone answering picks up and can pass you to Liam.</p>
-   </div>
-   <aside class="path" id="growth" aria-label="Illustration: a lead moves through each stage of a pool company, and signed jobs build up over time">
-     <p class="panel-title">From first call to signed jobs</p>
-     <div class="viz" aria-hidden="true">
-       <div class="stagewrap">
-       <span class="rail"></span><span class="rail-fill"></span><span class="runner"></span><span class="leadcard"><i class="lc-av"></i><b class="lc-txt">Calling</b></span>
-       <ol class="stages">
-         <li><span class="dot"></span>New lead</li>
-         <li><span class="dot"></span>Fast reply</li>
-         <li><span class="dot"></span>Quote sent</li>
-         <li><span class="dot"></span>Follow-up</li>
-         <li><span class="dot"></span>Signed</li>
-         <li><span class="dot"></span>Job done</li>
-         <li><span class="dot"></span>Review</li>
-       </ol>
-       </div>
-       <div class="chart">
-         <p class="chart-title">Signed jobs <span class="pop">New signed job</span></p>
-         <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMax meet" focusable="false">
-          <line class="base" x1="8" y1="131" x2="312" y2="131"/>
-          <rect class="bar" x="18" y="102" width="34" height="28" rx="5"/>
-          <rect class="bar" x="68" y="86" width="34" height="44" rx="5"/>
-          <rect class="bar" x="118" y="70" width="34" height="60" rx="5"/>
-          <rect class="bar" x="168" y="52" width="34" height="78" rx="5"/>
-          <rect class="bar" x="218" y="34" width="34" height="96" rx="5"/>
-          <rect class="bar" x="268" y="16" width="34" height="114" rx="5"/>
-          <path class="seg" pathLength="1" d="M35 102 L85 86"/>
-          <path class="seg" pathLength="1" d="M85 86 L135 70"/>
-          <path class="seg" pathLength="1" d="M135 70 L185 52"/>
-          <path class="seg" pathLength="1" d="M185 52 L235 34"/>
-          <path class="seg" pathLength="1" d="M235 34 L285 16"/>
-          <circle class="pulse" cx="35" cy="102" r="5"/>
-          <circle class="tip" cx="35" cy="102" r="5"/>
-          <circle class="tip" cx="85" cy="86" r="5"/>
-          <circle class="tip" cx="135" cy="70" r="5"/>
-          <circle class="tip" cx="185" cy="52" r="5"/>
-          <circle class="tip" cx="235" cy="34" r="5"/>
-          <circle class="tip" cx="285" cy="16" r="5"/>
-         </svg>
-       </div>
-     </div>
-     <p class="path-note">Illustration. Not real data.</p>
-   </aside>
-   <ul class="facts">
-      <li><b>Built around your process</b>Your sales steps, your crews, your service area. Not a generic template.</li>
-      <li><b>Price comes second</b>The first call finds what you need and where to start. Price and scope come on a second call, in writing, before anything is built.</li>
-      <li><b>One person to deal with</b>You deal with Liam directly, from the first call through launch. A partner development team builds the custom work.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="build" aria-labelledby="build-h">
-  <div class="wrap">
-    <p class="eyebrow">What we build</p>
-    <h2 id="build-h">Two things running today. Four we build for you.</h2>
-    <p class="lead">Each one is built around how you already sell and deliver. Two run today. The other four are built to order after your audit.</p>
-    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-      <symbol id="i-office" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7V5h6v2M3 13h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-      <symbol id="i-hat" viewBox="0 0 24 24"><path d="M5 16a7 7 0 0114 0M3 16h18M12 7v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z" fill="currentColor"/></symbol>
-      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    </defs></svg>
-    <div class="feature">
-    <div class="cards">
-      <article class="card" id="card-1">
-        <span class="tag tag--live">Running today</span>
-        <h3>New leads get answered fast</h3>
-        <p class="short">Calls answered, details taken, a summary sent to you.</p>
-        <div class="detail" id="detail-1">
-          <div class="dtext">
-            <p>Phone answering that takes the caller's details and can pass the call live to you or a team member, with a summary emailed to you. Web form replies are built to order.</p>
-            <p class="demo-line">Hear it take a call: <a href="tel:+18777110006">877-711-0006</a>. It is Advenar's own line, answered by an automated assistant that sounds like Liam. The caller is told the call is recorded, and it can pass you to Liam himself.</p>
-          </div>
-          <div class="ill ill--call" aria-hidden="true">
-            <div class="callrow">
-              <span class="phone"><span class="ringwrap"><i></i><i></i></span><svg><use href="#i-phone"/></svg></span>
-              <span class="callmeta"><b>Incoming call</b><small class="chip a2">Answered</small></span>
-            </div>
-            <div class="note">
-              <p class="nt">Call summary</p>
-              <p class="ln a3"><span>Caller</span><em class="skel"></em></p>
-              <p class="ln a4"><span>Needs</span><em class="skel b2"></em></p>
-              <p class="ln a5"><span>Passed to</span><em class="skel b3"></em></p>
-              <p class="sent a6"><svg><use href="#i-check"/></svg>Summary emailed</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="card" id="card-2">
-        <span class="tag tag--order">Built to order after your audit</span>
-        <h3>Quotes get followed up until there is a yes or a no</h3>
-        <p class="short">Each quote gets an owner and a follow-up.</p>
-        <div class="detail" id="detail-2">
-          <div class="dtext">
-            <p>A follow-up process for your quotes, with an owner on each one, set up around your sales steps.</p>
-          </div>
-          <div class="ill ill--quote" aria-hidden="true">
-            <ol class="tl">
-              <li class="a1"><span class="nd"><svg><use href="#i-check"/></svg></span>Quote sent<small class="chip">Owner assigned</small></li>
-              <li class="a2"><span class="nd"><svg><use href="#i-check"/></svg></span>Reminder sent</li>
-              <li class="a3"><span class="nd"><svg><use href="#i-check"/></svg></span>Follow-up call</li>
-              <li class="a4"><span class="nd"><svg><use href="#i-check"/></svg></span>Last check-in</li>
-            </ol>
-            <div class="outcome a5"><span class="oc oc--yes"><svg><use href="#i-check"/></svg>Yes</span><span class="or">or</span><span class="oc oc--no"><svg><use href="#i-x"/></svg>No</span></div>
-          </div>
-        </div>
-      </article>
-      <article class="card" id="card-3">
-        <span class="tag tag--live">Running today</span>
-        <h3>One place to see your calls and leads</h3>
-        <p class="short">Your calls and leads on one screen.</p>
-        <div class="detail" id="detail-3">
-          <div class="dtext">
-            <p>A dashboard of calls and leads is running today. A full custom CRM for your estimates, jobs and crews is built to order, with a partner development team.</p>
-          </div>
-          <div class="ill ill--dash" aria-hidden="true">
-            <p class="nt">Calls and leads</p>
-            <ul class="rows">
-              <li class="a1"><svg><use href="#i-phone"/></svg><span>Phone call</span><small class="chip">New</small></li>
-              <li class="a2"><svg><use href="#i-user"/></svg><span>Web inquiry</span><small class="chip">Replied</small></li>
-              <li class="a3"><svg><use href="#i-phone"/></svg><span>Phone call</span><small class="chip">Quoted</small></li>
-              <li class="a4"><svg><use href="#i-user"/></svg><span>Past customer</span><small class="chip">Booked</small></li>
-              <li class="a5"><svg><use href="#i-phone"/></svg><span>Phone call</span><small class="chip">New</small></li>
-            </ul>
-          </div>
-        </div>
-      </article>
-      <article class="card" id="card-4">
-        <span class="tag tag--order">Built to order after your audit</span>
-        <h3>Past customers and old leads hear from you again</h3>
-        <p class="short">Outreach to people already in your records.</p>
-        <div class="detail" id="detail-4">
-          <div class="dtext">
-            <p>Outreach to the people already in your records, set up with their consent and sent on a schedule you agree to.</p>
-          </div>
-          <div class="ill ill--reach" aria-hidden="true">
-            <div class="bubble a1"><svg><use href="#i-msg"/></svg><span>A message from your company</span></div>
-            <ul class="people-row">
-              <li class="a2"><svg class="av"><use href="#i-user"/></svg><svg class="ok"><use href="#i-check"/></svg></li>
-              <li class="a3"><svg class="av"><use href="#i-user"/></svg><svg class="ok"><use href="#i-check"/></svg></li>
-              <li class="a4"><svg class="av"><use href="#i-user"/></svg><svg class="ok"><use href="#i-check"/></svg></li>
-              <li class="a5"><svg class="av"><use href="#i-user"/></svg><svg class="ok"><use href="#i-check"/></svg></li>
-            </ul>
-            <p class="cap a6">Sent on the schedule you agree to</p>
-          </div>
-        </div>
-      </article>
-      <article class="card" id="card-5">
-        <span class="tag tag--order">Built to order after your audit</span>
-        <h3>More reviews from finished jobs</h3>
-        <p class="short">A review request when a job is marked complete.</p>
-        <div class="detail" id="detail-5">
-          <div class="dtext">
-            <p>A review request that goes out when a job is marked complete.</p>
-          </div>
-          <div class="ill ill--review" aria-hidden="true">
-            <div class="job a1"><span class="box"><svg><use href="#i-check"/></svg></span><b>Job marked complete</b></div>
-            <div class="bubble a3"><svg><use href="#i-msg"/></svg><span>Thanks for choosing us. Would you leave a review?</span></div>
-            <div class="stars a5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
-          </div>
-        </div>
-      </article>
-      <article class="card" id="card-6">
-        <span class="tag tag--order">Built to order after your audit</span>
-        <h3>Less office admin on your jobs</h3>
-        <p class="short">Customer updates and paperwork handled for you.</p>
-        <div class="detail" id="detail-6">
-          <div class="dtext">
-            <p>Customer updates, scheduling and paperwork handled by the system instead of by hand.</p>
-          </div>
-          <div class="ill ill--admin" aria-hidden="true">
-            <ul class="checks">
-              <li><span class="box a1"><svg><use href="#i-check"/></svg></span>Customer update sent</li>
-              <li><span class="box a2"><svg><use href="#i-check"/></svg></span>Visit scheduled</li>
-              <li><span class="box a3"><svg><use href="#i-check"/></svg></span>Paperwork ready</li>
-              <li><span class="box a4"><svg><use href="#i-check"/></svg></span>Crew notified</li>
-            </ul>
-            <p class="cap a5"><svg><use href="#i-check"/></svg>Handled by the system</p>
-          </div>
-        </div>
-      </article>
+<!-- 1. The offer, a real (stock, captioned) Arizona pool photo, Liam's face, then the path from a search to a signed job drawn as one pipe run -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero__copy">
+    <h1 id="h1">A <span class="ringed">full calendar<svg class="ringed__svg" viewBox="0 0 420 112" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ring ring--hero" pathLength="1" d="M22 64C12 30 150 10 290 12C372 14 414 34 408 60C402 92 270 104 160 101C66 98 8 86 12 60C16 38 76 22 132 17"/></svg></span> of pool estimates you didn't have to chase.</h1>
+    <p class="lede">We build your website and Google profile, run your Facebook and Instagram ads, and send every quote request to your phone within minutes. Each week you get one page that shows what you spent next to what came back.</p>
+    <!-- VSL SLOT (hidden). Fills with: Liam's founder video (VSL-SCRIPTS.md), captioned. Remove `hidden` only when the video file exists. -->
+    <div class="vsl" hidden>
+      <p class="vsl__k">A short video from Liam</p>
+      <div class="vsl__frame" role="img" aria-label="Video slot"></div>
     </div>
-    <div class="stage" id="stage"></div>
+    <div class="hero__go">
+      <a class="btn hero__btn" id="hero-btn" href="#book"><span>Book a call</span></a>
+      <p class="hero__fine">No pressure on the first call.</p>
     </div>
   </div>
+  <figure class="hero__photo">
+    <img src="img/stock-stucco-pool-1200.webp" srcset="img/stock-stucco-pool-640.webp 640w, img/stock-stucco-pool-1200.webp 1200w" sizes="(min-width:900px) 40vw, 100vw" alt="A bright blue pool in front of a terracotta stucco pool house with a tile roof and tall palms" width="1200" height="1600" fetchpriority="high" decoding="async">
+    <figcaption>Stock photo. Not our client's work.</figcaption>
+  </figure>
+  <a class="byline" href="#about">
+    <img src="img/liam.jpg" alt="" width="512" height="640">
+    <span><b>You talk to Liam, the founder.</b> He ran a pressure washing business for about four years before Advenar, and he takes the first call himself.</span>
+  </a>
+  <p class="hero__honest">Advenar has no paying pool clients yet. <a href="#about">Liam&rsquo;s answer</a></p>
+
+  <figure class="run" id="growth">
+    <svg class="pipe pipe--wide" viewBox="0 44 1200 150" role="img" aria-label="Illustration: a pipe run from a homeowner's Google search, through a quote request, an alert to you, your call back and a booked estimate, to a signed job and a review, filling a pool. Not real data.">
+      <rect class="conc" x="940" y="150" width="14" height="70"/>
+      <path class="pw" d="M0 110H1030V152"/>
+      <path class="pb" d="M0 110H1030V152"/>
+      <path class="pf js-water" d="M0 110H1030V152"/>
+      <rect class="wtr" x="954" y="160" width="246" height="60"/>
+      <path class="o2" d="M954 160H1200"/>
+      <path class="o2" d="M1012 168q18 6 36 0M1000 178q30 8 60 0"/>
+      <rect class="o" x="930" y="143" width="40" height="7"/>
+      <use href="#eq-valve" x="45" y="86"/>
+      <use href="#eq-union" x="189" y="98"/>
+      <use href="#eq-gauge" x="320" y="53"/>
+      <rect class="o" x="333" y="101" width="14" height="6"/>
+      <use href="#eq-valve" x="465" y="86"/>
+      <use href="#eq-union" x="609" y="98"/>
+      <use href="#eq-valve" x="745" y="86"/>
+      <use href="#eq-union" x="889" y="98"/>
+      <g transform="translate(340 71)"><g class="needle"><path d="M0 3V-10.5"/><circle r="2.2"/></g></g>
+      <path class="ar" d="M120 104.5l16 5.5l-16 5.5zM404 104.5l16 5.5l-16 5.5zM686 104.5l16 5.5l-16 5.5zM1024.5 126l5.5 16l5.5-16z"/>
+      <g class="labs">
+        <text class="lab" data-st="0" x="60" y="162" text-anchor="middle">SEARCH</text>
+        <text class="lab" data-st="1" x="200" y="162" text-anchor="middle">QUOTE REQUEST</text>
+        <text class="lab" data-st="2" x="340" y="162" text-anchor="middle">ALERT TO YOU</text>
+        <text class="lab" data-st="3" x="480" y="162" text-anchor="middle">YOU CALL BACK</text>
+        <text class="lab" data-st="4" x="620" y="162" text-anchor="middle">ESTIMATE BOOKED</text>
+        <text class="lab" data-st="5" x="760" y="162" text-anchor="middle">JOB SIGNED</text>
+        <text class="lab" data-st="6" x="900" y="162" text-anchor="middle">REVIEW</text>
+      </g>
+    </svg>
+    <svg class="pipe pipe--tall" viewBox="0 0 360 392" role="img" aria-label="Illustration: a pipe run from a homeowner's Google search, through a quote request, an alert to you, your call back and a booked estimate, to a signed job and a review, filling a pool. Not real data.">
+      <path class="pw" d="M40 0V332"/>
+      <path class="pb" d="M40 0V332"/>
+      <path class="pf js-water" d="M40 0V332"/>
+      <rect class="wtr" x="0" y="340" width="360" height="52"/>
+      <path class="o2" d="M0 340H360"/>
+      <rect class="o" x="76" y="333" width="284" height="7"/>
+      <use href="#eq-valve" transform="translate(40 30) rotate(90) translate(-15 -24)"/>
+      <use href="#eq-union" transform="translate(40 74) rotate(90) translate(-11 -12)"/>
+      <use href="#eq-valve" transform="translate(40 118) rotate(90) translate(-15 -24)"/>
+      <use href="#eq-union" transform="translate(40 162) rotate(90) translate(-11 -12)"/>
+      <use href="#eq-valve" transform="translate(40 206) rotate(90) translate(-15 -24)"/>
+      <use href="#eq-union" transform="translate(40 250) rotate(90) translate(-11 -12)"/>
+      <use href="#eq-valve" transform="translate(40 294) rotate(90) translate(-15 -24)"/>
+      <g class="labs">
+        <text class="lab" data-st="0" x="88" y="36">GOOGLE SEARCH</text>
+        <text class="lab" data-st="1" x="88" y="80">QUOTE REQUEST</text>
+        <text class="lab" data-st="2" x="88" y="124">ALERT TO YOU</text>
+        <text class="lab" data-st="3" x="88" y="168">YOU CALL BACK</text>
+        <text class="lab" data-st="4" x="88" y="212">ESTIMATE BOOKED</text>
+        <text class="lab" data-st="5" x="88" y="256">JOB SIGNED</text>
+        <text class="lab" data-st="6" x="88" y="300">REVIEW</text>
+      </g>
+    </svg>
+    <figcaption class="run__cap"><span>From search to signed job.</span> <span>Illustration. Not real data.</span></figcaption>
+  </figure>
+
 </section>
 
-<section class="sec sec--alt" id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 id="how-h">Four steps, in this order.</h2>
-    <p class="lead">Nothing gets built until you have seen the plan and agreed to a written scope and price.</p>
-    <div class="steps-video">
-      <video id="steps-video" controls autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="video/steps-poster.jpg" aria-label="Animation of the four steps: audit call, plan, price and scope, build and launch. The same steps are written out below.">
-        <source src="video/steps.mp4" type="video/mp4">
-        <source src="video/steps.webm" type="video/webm">
-      </video>
+<!-- 2. The live demo (the honest proof block): a short teaser in our look; the Lumina tool opens in place on click -->
+<section class="check" id="check" aria-labelledby="check-h">
+  <div class="check__intro">
+    <h2 id="check-h">See how your website looks to a homeowner.</h2>
+    <p class="check__lead">Type in your website and get a short report, usually in under a minute. Then try a sample AI front desk call and hear how a new customer gets answered.</p>
+    <div class="check__btns">
+      <button type="button" class="btn js-open-tool" id="open-check" aria-controls="tool" aria-expanded="false"><span>Check my website</span></button>
+      <button type="button" class="textbtn js-open-tool" aria-controls="tool" aria-expanded="false">Try a sample AI front desk call</button>
     </div>
-    <script>(function(){var v=document.getElementById('steps-video');if(v&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}})();</script>
-    <ol class="steps">
-      <li>
-        <h3>Audit call</h3>
-        <p>A 30 minute call. We start from the tools and steps you already use, look at how a new lead is handled today, from the first contact to the signed job, and find what your company needs.</p>
-      </li>
-      <li>
-        <h3>Plan</h3>
-        <p>If there is a fit, you get a one page plan after the call: what to fix first, what each piece does, and what it needs from your team. You know where to start before you spend anything.</p>
-      </li>
-      <li>
-        <h3>Price and scope</h3>
-        <p>On a second call we go over what would be built, what it connects to and what it costs. You get it in writing.</p>
-      </li>
-      <li>
-        <h3>Build and launch</h3>
-        <p>We build it with a partner development team, test it with you, and walk your staff through it before it goes live.</p>
-      </li>
+    <p class="check__note">AI phone answering is not part of the setup today. It&rsquo;s here so you can hear one.</p>
+  </div>
+  <figure class="mock" aria-label="A sample report for a made-up site. Not real data.">
+    <p class="mock__stamp">Sample. Made-up site.</p>
+    <p class="mock__url">yourpoolcompany.com</p>
+    <ol class="mock__rows">
+      <li><span>Loads fast on a phone</span><b class="mock__mark mock__mark--x" aria-label="needs work"></b></li>
+      <li><span>Quote form easy to find</span><b class="mock__mark mock__mark--x" aria-label="needs work"></b></li>
+      <li><span>Page title says what you do and where</span><b class="mock__mark" aria-label="fine"></b></li>
+      <li><span>Search engines can read the site</span><b class="mock__mark" aria-label="fine"></b></li>
     </ol>
+    <figcaption>What a report can look like. Yours comes from your live site.</figcaption>
+  </figure>
+  <div class="tool" id="tool">
+    <p class="tool__label"><span>Live tool.</span> <span>Sample company inside.</span></p>
+    <p class="tool__help">The box needs the https:// part. Type your site after it.</p>
+    <div class="lumina-frame">
+      <div data-lumina-embed="emb_ttyajx4qdyte4wrgngqen6" data-lumina-mode="inline" data-lumina-theme="light"></div>
+      <noscript><p>The website check needs JavaScript. <a href="#book">Book a call</a> and we will run it with you.</p></noscript>
+    </div>
+  </div>
+</section>
+<script src="https://advenar.luminasales.io/embed.js" async></script>
+
+<!-- 3. Return on investment calculator. Inputs, defaults, source lines, result sentence and caption: ROI-SOURCES.md "USE THIS" block only.
+     No price, ROI percent, payback, margin or yearly multiplier. Defaults and source text live in draft.js (PRESETS); the HTML below is the
+     no-JS and first-paint version of the service preset. -->
+<section class="calc-sec" id="calc" aria-labelledby="calc-h">
+  <div class="calc-sec__head">
+    <h2 id="calc-h">What could one more month of quote requests be worth to you?</h2>
+    <p class="calc-sec__lead">A quick return on investment check, with example numbers you can change.</p>
+  </div>
+  <div class="roi">
+    <div class="roi__bar">
+      <p class="roi__title" id="roi-title">ROI calculator</p>
+      <div class="roi__presets" role="group" aria-label="Example numbers for">
+        <button type="button" class="roi__preset" data-preset="service" aria-pressed="true">Resurfacing and remodel</button>
+        <button type="button" class="roi__preset" data-preset="builder" aria-pressed="false">Pool builder</button>
+      </div>
+    </div>
+    <form id="calc-form" class="roi__form" novalidate onsubmit="return false" aria-labelledby="roi-title">
+      <div class="roi__run" aria-hidden="true"></div>
+      <p class="roi__mini" aria-hidden="true" id="calc-mini">About <b>0.9</b> jobs and <b>$9,863</b> in sold work</p>
+      <div class="rf" data-k="a">
+        <label for="c-a">Quote requests to try a month <span>(not a number we promise)</span></label>
+        <span class="cin"><input id="c-a" type="text" inputmode="numeric" autocomplete="off" value="10" aria-describedby="src-a"></span>
+        <p class="rf__src" id="src-a">A starting number. Use your own.</p>
+      </div>
+      <div class="rf" data-k="b">
+        <label for="c-b">Share that book an estimate</label>
+        <span class="cin"><input id="c-b" type="text" inputmode="decimal" autocomplete="off" value="28" aria-describedby="src-b"><i aria-hidden="true">%</i></span>
+        <p class="rf__src" id="src-b">28%: lowest regional median call booking rate, ServiceTitan, phone call data across all trades, not pool-specific, May to July 2026. <a href="https://www.servicetitan.com/toolbox/state-of-the-trades/trends/quarterly-industry-trends" rel="noopener">servicetitan.com/toolbox/state-of-the-trades/trends/quarterly-industry-trends</a> (read Dec 8, 2026).</p>
+      </div>
+      <div class="rf" data-k="c">
+        <label for="c-c">Share of estimates signed</label>
+        <span class="cin"><input id="c-c" type="text" inputmode="decimal" autocomplete="off" value="31" aria-describedby="src-c"><i aria-hidden="true">%</i></span>
+        <p class="rf__hint">Type it as a percent: 1 in 10 is 10.</p>
+        <p class="rf__src" id="src-c">31%: lowest regional median close rate, ServiceTitan, all trades, not pool-specific, May to July 2026, <a href="https://www.servicetitan.com/toolbox/state-of-the-trades/trends/quarterly-industry-trends" rel="noopener">same link</a>.</p>
+      </div>
+      <p class="rf__note">These rates come from inbound phone calls, not ad leads. Change them if yours differ.</p>
+      <div class="rf" data-k="d">
+        <label for="c-d">Average sold job</label>
+        <span class="cin"><i aria-hidden="true">$</i><input id="c-d" type="text" inputmode="decimal" autocomplete="off" value="11,363" aria-describedby="src-d"></span>
+        <p class="rf__src" id="src-d">Phoenix pool resurfacing average, Angi (updated Apr 17, 2026, read Dec 2026). <a href="https://www.angi.com/articles/how-much-does-it-cost-resurface-swimming-pool/az/phoenix" rel="noopener">angi.com/articles/how-much-does-it-cost-resurface-swimming-pool/az/phoenix</a></p>
+      </div>
+    </form>
+    <div class="roi__out">
+      <ol class="roi__chain" aria-hidden="true" id="calc-chain">
+        <li><b>10</b><span>quote requests</span></li>
+        <li><b>2.8</b><span>estimates booked</span></li>
+        <li><b>0.9</b><span>jobs signed</span></li>
+        <li><b>$9,863</b><span>in sold work</span></li>
+      </ol>
+      <div class="roi__read" id="calc-out" aria-live="polite"><p class="roi__sum">With these numbers, 10 requests would be about 0.9 jobs and $9,863 in sold work. That is revenue, not profit.</p></div>
+      <div class="roi__go"><a class="btn" href="#book"><span>Book a call</span></a> <span class="calc-bring">Bring these numbers to the call.</span></div>
+    </div>
+    <p class="roi__cap">Example numbers, not yours. Job size: Angi, Phoenix averages. Booking and close rates: ServiceTitan, phone call data across all trades, not pool-specific, May to July 2026 (lowest regional median shown). Change them to your own. This is math, not a promise or a forecast. We do not guarantee any number of requests, estimates or jobs, and results depend on your market, your offer and how fast you follow up.</p>
   </div>
 </section>
 
-<section class="sec" id="who" aria-labelledby="who-h">
-  <div class="wrap">
-    <p class="eyebrow">Who it is for</p>
-    <h2 id="who-h">A good fit is a pool company with staff and a process.</h2>
-    <figure class="fitmap">
-      <div class="fm-track" aria-hidden="true">
-        <span class="fm-line"></span>
-        <span class="fm-lead"></span>
-        <span class="fm-node"><i><svg><use href="#i-user"/></svg></i>Owner</span>
-        <span class="fm-node"><i><svg><use href="#i-office"/></svg></i>Office</span>
-        <span class="fm-node"><i><svg><use href="#i-brief"/></svg></i>Sales</span>
-        <span class="fm-node"><i><svg><use href="#i-hat"/></svg></i>Crews</span>
+<!-- 4. Where the job is lost, and the piece we set up for each -->
+<section class="leaks" id="build" aria-labelledby="leaks-h">
+  <h2 id="leaks-h">A lot of jobs are lost before the phone rings.</h2>
+  <div class="leaks__cols" aria-hidden="true"><span>Where it goes wrong</span><span>What we set up</span></div>
+  <ol class="leaks__list">
+    <li class="leak leak--wide">
+      <div class="leak__what">
+        <div class="leak__name"><span class="leak__n" aria-hidden="true">01</span><h3>Homeowners cannot find you</h3></div>
+        <p class="leak__scene">They search &ldquo;pool builders near me&rdquo; on a Sunday night and call the names they see.</p>
+        <p class="leak__search" aria-hidden="true"><span class="leak__q">pool builders near me</span></p>
       </div>
-      <figcaption>In a company like this, a new lead passes through more than one person.</figcaption>
+      <div class="leak__fix">
+        <div class="fx"><h4>Google profile and local search</h4>
+        <p>We fix your Google category, service areas and page titles, and keep the profile up to date each month. Search results take a few months to move.</p></div>
+        <div class="fx"><h4>Facebook and Instagram ads</h4>
+        <p>Run by our team. One simple campaign aimed at homeowners within the distance your crews drive. Made from short clips you film on your phone.</p></div>
+        <div class="fx"><h4>Google search ads <small>(optional)</small></h4>
+        <p>For companies that want to be at the top when a homeowner searches, and have the budget for it.</p></div>
+      </div>
+    </li>
+    <li class="leak">
+      <div class="leak__what">
+        <div class="leak__name"><span class="leak__n" aria-hidden="true">02</span><h3>Your website does not ask for the job</h3></div>
+        <p class="leak__scene">It is slow on a phone, or the quote form is hard to find.</p>
+      </div>
+      <div class="leak__fix">
+        <div class="fx"><h4>Website</h4>
+        <p>One site, or one landing page, for your pool work. A short quote form with a text consent box. Your license number is shown if you have one. Built by our web partner, who builds websites for local service companies.</p></div>
+      </div>
+    </li>
+    <li class="leak">
+      <div class="leak__what">
+        <div class="leak__name"><span class="leak__n" aria-hidden="true">03</span><h3>You cannot tell what your ads did</h3></div>
+        <p class="leak__scene">You pay for clicks and a report, and still do not know which dollars brought a call.</p>
+      </div>
+      <div class="leak__fix">
+        <div class="fx"><h4>The weekly page</h4>
+        <p>Ad spend and our fee, calls and quote requests, estimates booked, and jobs you marked signed. A job counts when you mark it signed. We do not guess.</p></div>
+      </div>
+    </li>
+    <li class="leak">
+      <div class="leak__what">
+        <div class="leak__name"><span class="leak__n" aria-hidden="true">04</span><h3>New requests go cold</h3></div>
+        <p class="leak__scene">A quote request sits for hours. The homeowner calls the next builder.</p>
+      </div>
+      <div class="leak__fix">
+        <div class="fx"><h4>Lead alerts</h4>
+        <p>Every quote request is sent to your phone and email within minutes, with a tap to call. You promise to call back fast.</p></div>
+      </div>
+    </li>
+  </ol>
+  <div class="week">
+    <div class="week__txt">
+      <h3>What the weekly page looks like.</h3>
+      <p>What you spent on top, what came back under it. One page, every week.</p>
+    <p class="leaks__not">Each piece is set up for your area and your kind of work. You do not need to learn new software. Not part of this: your ad budget (you pay Meta and Google directly), phone answering, texting and a CRM. Those come later, and only if your weekly page shows you need them.</p>
+    </div>
+    <figure class="week__page" aria-label="A sample weekly page with made-up numbers">
+      <p class="mock__stamp">Sample page. Made-up numbers.</p>
+      <p class="week__title">Your company: weekly page, week 8</p>
+      <dl class="week__rows">
+        <div class="week__spend"><dt>Ad spend</dt><dd>$X,XXX</dd></div>
+        <div class="week__spend"><dt>Our fee</dt><dd>$X,XXX</dd></div>
+        <div><dt>Calls</dt><dd>10</dd></div>
+        <div><dt>Quote requests</dt><dd>10</dd></div>
+        <div><dt>Estimates booked</dt><dd>3</dd></div>
+        <div><dt>Jobs you marked signed</dt><dd>1</dd></div>
+      </dl>
+      <figcaption>Dollar amounts left out on purpose. Your page shows your own numbers.</figcaption>
     </figure>
-    <div class="fit">
-      <div class="fit-yes">
-        <h3>A good fit</h3>
-        <ul class="marks">
-          <li><svg class="mk" aria-hidden="true"><use href="#i-check"/></svg><span>Pool builders and larger pool service companies with a team behind them.</span></li>
-          <li><svg class="mk" aria-hidden="true"><use href="#i-check"/></svg><span>Companies with an office or sales team, where leads pass through more than one person.</span></li>
-          <li><svg class="mk" aria-hidden="true"><use href="#i-check"/></svg><span>Owners who want a system built around how the company works, and will give us 30 minutes to explain it.</span></li>
-        </ul>
-      </div>
-      <div class="not">
-        <h3>Not a fit</h3>
-        <ul class="marks">
-          <li><svg class="mk" aria-hidden="true"><use href="#i-x"/></svg><span>One-person operations that want an inexpensive off-the-shelf tool.</span></li>
-          <li><svg class="mk" aria-hidden="true"><use href="#i-x"/></svg><span>Anyone looking for a promised result. We do not promise outcomes. We build systems and show you how they work.</span></li>
-        </ul>
-        <p class="kind">If that is you today, no hard feelings. Come back when the team grows.</p>
-      </div>
+  </div>
+  <div class="own" id="own">
+    <h3 class="own__h">You own everything we build.</h3>
+    <dl>
+      <div><dt>In your name</dt><dd>Your Facebook Page, ad account and Business portfolio, your Google profile and Google Ads account, your domain and your website.</dd></div>
+      <div><dt>What we get</dt><dd>Partner access to do the work. Never your passwords or your card.</dd></div>
+      <div><dt>If you cancel</dt><dd>Everything stays with you. You remove our access and keep the site, the profile, the ad accounts and your leads. Contract terms are in writing before you pay anything.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- One bright photo band, captioned as stock -->
+<figure class="band">
+  <img src="img/stock-scottsdale-resort-1200.webp" srcset="img/stock-scottsdale-resort-640.webp 640w, img/stock-scottsdale-resort-1200.webp 1200w" sizes="100vw" alt="A resort pool in Scottsdale, Arizona, with palms, loungers and a red rock mountain behind" width="1200" height="801" loading="lazy" decoding="async">
+  <figcaption>Stock photo, Scottsdale resort pool. Not our client's work.</figcaption>
+</figure>
+
+<!-- 6. From first call to first ads: a dated list on one drawn pipe -->
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="how__head">
+    <h2 id="how-h">From first call to first ads, step by step.</h2>
+    <p>These are rough times. We give you the real dates on the call.</p>
+  </div>
+  <ol class="steps">
+    <li class="step"><svg class="step__fit" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false"><use href="#eq-valve" transform="rotate(90) translate(-15 -24)"/></svg><p class="step__when">Day 1</p><h3>The call</h3><p>30 minutes with Liam. We look at your Google profile, your website on a phone and any ads you run now.</p></li>
+    <li class="step"><svg class="step__fit" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false"><use href="#eq-union" transform="rotate(90) translate(-11 -12)"/></svg><p class="step__when">Week 1</p><h3>Access and setup</h3><p>You give us partner access to your accounts. We set up the weekly page so you can see where requests come from.</p></li>
+    <li class="step"><svg class="step__fit" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false"><use href="#eq-valve" transform="rotate(90) translate(-15 -24)"/></svg><p class="step__when">Weeks 1 to 3, roughly</p><h3>Site and Google profile</h3><p>Our web partner builds your site and fixes your Google profile.</p></li>
+    <li class="step"><svg class="step__fit" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false"><use href="#eq-union" transform="rotate(90) translate(-11 -12)"/></svg><p class="step__when">After the site is live</p><h3>Ads go live</h3><p>Facebook and Instagram ads start. A new Page needs a few days to warm up, and new ad accounts start with a small daily limit.</p></li>
+    <li class="step"><svg class="step__fit" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false"><use href="#eq-valve" transform="rotate(90) translate(-15 -24)"/></svg><p class="step__when">Weekly</p><h3>Every week</h3><p>A short call with Liam and your weekly page. Every month, Google profile and search upkeep, with a short note on what changed.</p></li>
+  </ol>
+  <p class="how__after">Month one is a test. Google search takes a few months to move. Many pool buyers take months to choose a builder, so the first signed jobs may come later than the first estimates. If something breaks, our web partner fixes form, site and alert problems.</p>
+</section>
+
+<!-- 7. Questions, collapsed, in two columns -->
+<section class="faq-sec" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">What owners ask before booking.</h2>
+  <div class="faq">
+    <details><summary>How long until it is live?</summary><p>The site and Google profile aim to take two to three weeks. Ads start after the site is live. Search results on Google take a few months to move. We give you real dates on the call.</p></details>
+    <details><summary>What does it cost each month?</summary><p>You pay Meta and Google directly for ads, from your own card. We give you the exact price, and how you pay it, on the call and in writing before you pay anything.</p></details>
+    <details><summary>Does it work with the software I use already?</summary><p>We do not replace it. Lead alerts go to your phone and email. Ask on the call how leads can reach the software you use.</p></details>
+    <details><summary>Who owns the website and the ad accounts?</summary><p>You do. Everything is in your name. We get partner access to do the work.</p></details>
+    <details><summary>What if I cancel?</summary><p>Everything stays with you. Contract length and any early exit terms are in writing before you pay anything.</p></details>
+    <details><summary>How do you keep my data safe?</summary><p>We never ask for your passwords or your card. You give us partner access, and you can remove it at any time. See the <a href="privacy/">privacy policy</a> for what the form collects.</p></details>
+    <details><summary>What if the website goes down?</summary><p>Our web partner handles site problems. Who hosts the site and how fast we fix things go in writing before you start.</p></details>
+    <details><summary>What support do I get?</summary><p>A weekly page and a short weekly call with Liam. Response time and hours go in writing before you start.</p></details>
+    <details><summary>Can I see a demo?</summary><p>Yes. <a href="#check">Near the top of this page</a> you can check your own website and try a sample AI front desk call for a made-up company. Our number, <a href="tel:+18777110006">877-711-0006</a>, is Advenar&rsquo;s AI phone line, not a demo. Call it to ask about Advenar and set up a call with Liam. Calls are recorded. Ask on the booking call what the weekly page looks like.</p></details>
+    <details><summary>Can you promise me leads or jobs?</summary><p>No one honest can. We promise the work we control: the site, the profile, the ads, the alerts, and a weekly page that shows your real numbers. A job counts only when you mark it signed.</p></details>
+    <details><summary>What is the 877 phone number?</summary><p>It&rsquo;s our AI phone line. Call <a href="tel:+18777110006">877-711-0006</a> to ask about Advenar and set up a call with Liam. Calls are recorded.</p></details>
+  </div>
+</section>
+
+<!-- 8. Who takes the call. The one dark band. -->
+<section class="liam" id="about" aria-labelledby="about-h">
+  <figure class="liam__photo"><img src="img/liam.jpg" alt="Liam, founder of Advenar" width="512" height="640" loading="lazy"></figure>
+  <div class="liam__txt">
+    <blockquote class="liam__q"><p>&ldquo;If I see nothing worth fixing, I will tell you on the call.&rdquo;</p></blockquote>
+    <h2 id="about-h">Liam takes the call himself.</h2>
+    <p>I am based in Tempe, Arizona. Before Advenar I ran a pressure washing business for about four years. I know what a service company feels like when the phone, the crews and the customers all pull at once.</p>
+    <p>You deal with me directly. We run your ads and I join your weekly call. Our web partner builds your website and Google profile.</p>
+    <p class="liam__sig">Liam, founder of Advenar</p>
+    <div class="liam__honest">
+      <h3>Have you worked with pool companies before?</h3>
+      <p>Not as paying clients yet. Liam ran his own service business for about four years, and our web partner builds sites and Google profiles for other local service companies. We are taking on a small number of pool companies first.</p>
     </div>
   </div>
 </section>
 
-<section class="sec sec--alt" id="about" aria-labelledby="about-h">
-  <div class="wrap">
-    <p class="eyebrow">Who is behind it</p>
-    <h2 id="about-h">A direct line to the founder.</h2>
-    <div class="people" style="margin-top:var(--s6)">
-      <figure class="liam-photo">
-        <img src="img/liam.jpg" alt="Liam, founder of Advenar" width="640" height="800" loading="lazy">
-      </figure>
-      <div>
-        <h3>Liam, founder of Advenar</h3>
-        <p>I am based in Tempe, Arizona. Before Advenar I ran a pressure washing business for about four years, so I know what a service company looks like when the phone, the crews and the customers are all pulling at once.</p>
-        <p>You deal with me directly. I take pride in how I treat the people I work with, and when I take a company on, my goal is that they stay with me for life and are happy the whole time.</p>
-        <p>I build with AI every day. I set up the phone answering and the dashboard described on this page myself. When a company needs something custom, a partner development team builds it with me, and you get the scope in writing before the work starts.</p>
-        <p class="social"><a href="https://www.linkedin.com/in/liamschnorr/" target="_blank" rel="noopener">LinkedIn</a></p>
-      </div>
+<!-- 9. Book: short form first, then the questions, then the calendar -->
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="book__copy">
+    <h2 id="book-h">30 minutes with Liam. Pick your time right now.</h2>
+    <h3 class="book__sub">What happens on the call</h3>
+    <ol class="book__steps">
+      <li>We look at your Google profile, your website on a phone and any ads you run today.</li>
+      <li>We tell you where we would start.</li>
+      <li>You decide if you want it.</li>
+    </ol>
+    <p class="book__leave"><b>You leave with:</b> a clear next step, and a one page plan if it is a fit.</p>
+    <!-- 877 block: Option A copy (Liam picked greeting A "recorded only" on 12/8 3:50 PM), HOMEPAGE-877-COPY.md. Old Option B note below.
+         Option A, to swap in after the lawyer read if the line loads the "recorded only" greeting:
+         <h3>Rather call?</h3>
+         <p>877-711-0006 is answered by our AI phone line, not a person. It can tell you what Advenar does, take your details and set up a call with Liam.</p>
+         under the button: <p class="hear__fine">AI phone line. Calls are recorded.</p> -->
+    <div class="hear" id="hear">
+      <h3>Rather call?</h3>
+      <p>877-711-0006 is answered by our AI phone line, not a person. It can tell you what Advenar does, take your details and set up a call with Liam. Or email <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a>.</p>
+      <p class="hear__num"><a href="tel:+18777110006">877-711-0006</a></p>
+      <a class="btn btn--light hear__btn" href="tel:+18777110006"><span>Call 877-711-0006</span></a>
+      <p class="hear__fine">AI phone line. Calls are recorded.</p>
     </div>
   </div>
-</section>
-
-<section class="sec" id="faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <p class="eyebrow">Questions</p>
-    <h2 id="faq-h">What owners ask before booking.</h2>
-    <div class="faq">
-      <details>
-        <summary>What happens in the growth audit?</summary>
-        <p>It is a 30 minute call. We look at how leads reach you and what happens to them today, find what your company needs, and tell you where we would start. If there is a fit, you get a one page plan after the call.</p>
-      </details>
-      <details>
-        <summary>What does it cost?</summary>
-        <p>It depends on what you need, so there is no price on this page. Pricing happens on a second call, after the audit, once we know what to build and where to start. You get a written scope and price before anything starts, and nothing is built until you agree to it.</p>
-      </details>
-      <details>
-        <summary>We already have a CRM. Do we replace it?</summary>
-        <p>Not by default. The audit checks what you have first. Some things connect to it and some do not. You hear which before you decide.</p>
-      </details>
-      <details>
-        <summary>Will this add work for my staff?</summary>
-        <p>We start from the tools and steps you already use. Before anything is built, we tell you in plain words what your staff would do differently.</p>
-      </details>
-      <details>
-        <summary>Is the phone answering a real person?</summary>
-        <p>No. The phone answering is automated. If a caller asks, it says it is an AI and not a person. Calls are recorded. Our own line uses a voice made from Liam's. If a caller asks, it says it is an AI and not Liam himself.</p>
-      </details>
-      <details>
-        <summary>Can you build something that is not on this page?</summary>
-        <p>Often, yes. That is what the growth audit is for. If it is custom, we scope it with a partner development team first, so you know what it is and what it takes before you decide.</p>
-      </details>
-      <details>
-        <summary>What kind of company is this for?</summary>
-        <p>Pool builders and larger pool service companies with an office or sales team, where a new lead passes through more than one person.</p>
-      </details>
-      <details>
-        <summary>Who am I dealing with?</summary>
-        <p>Liam, the founder, from the first call through launch. Custom work is built by a partner development team.</p>
-      </details>
+  <div class="formcard">
+    <div class="formcard__head">
+      <p class="formcard__title" id="form-title">Book your call</p>
+      <ol class="formcard__steps" aria-label="Steps">
+        <li id="fs-1" aria-current="step"><b>1</b><span>You</span></li>
+        <li id="fs-2"><b>2</b><span>Your business</span></li>
+        <li id="fs-3"><b>3</b><span>Pick a time</span></li>
+      </ol>
     </div>
-  </div>
-</section>
-
-<section class="sec sec--book" id="book" aria-labelledby="book-h">
-  <div class="wrap book-grid">
-    <div class="book-copy">
-     <div class="book-head">
-      <p class="eyebrow">Book your growth audit</p>
-      <h2 id="book-h">30 minutes to find what your company needs and where to start.</h2>
-     </div>
-     <div class="book-rest">
-      <h3 class="book-sub">What happens on the call</h3>
-      <ul class="call-steps">
-        <li><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>We look at how calls, web inquiries and new leads are handled today.</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span>You hear what your staff would do differently before anything is built.</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="9"/></svg><span>We decide together whether there is a fit.</span></li>
-      </ul>
-      <p class="leave"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span><strong>You leave with:</strong> if there is a fit, a one page plan after the call.</span></p>
-      <div class="direct">
-        <img src="img/liam.jpg" alt="" width="64" height="64" loading="lazy">
-        <p><strong>You will talk to Liam directly.</strong><span>Liam, founder of Advenar</span></p>
-      </div>
-      <p class="reach">Rather talk now? <a href="tel:+18777110006">Call 877-711-0006</a> or email <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a>.</p>
-     </div>
-    </div>
-    <div class="formcard">
-      <h3 class="form-h">Request your growth audit</h3>
-      <ul class="calm" aria-label="What to expect">
-        <li><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes</li>
-        <li><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="9"/></svg>No obligation</li>
-        <li><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>If there is a fit, price and scope come on a second call, in writing</li>
-      </ul>
-      <noscript><p class="status-note">The form needs JavaScript. No problem: <a href="tel:+18777110006">call 877-711-0006</a> or email <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a>.</p><style>#audit-form{display:none}</style></noscript>
-      <form id="audit-form" action="#book" method="post">
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" required autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="f-business">Company name</label>
-          <input id="f-business" name="business" type="text" required autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f-phone">Cell phone</label>
-          <input id="f-phone" name="phone" type="tel" required autocomplete="tel">
-        </div>
-        <div class="field">
-          <label for="f-website">Website (optional)</label>
-          <input id="f-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com">
-        </div>
-        <div class="field">
-          <label for="f-trade">Type of business</label>
-          <input id="f-trade" name="trade" type="text" required maxlength="60" placeholder="e.g. pool builder">
-        </div>
+    <p class="formcard__calm">30 minutes. Free. Pick your time next.</p>
+    <noscript><p class="status-note">The form needs JavaScript. No problem: email <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a>, or call our AI phone line at <a href="tel:+18777110006">877-711-0006</a> (calls are recorded).</p><style>#audit-form{display:none}</style></noscript>
+    <form id="audit-form" action="#book" method="post" novalidate aria-labelledby="form-title">
+      <fieldset class="fstep" id="step-1">
+        <legend class="vh">Step 1 of 3: your details</legend>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-phone">Cell phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
         <div class="field agree">
           <input id="f-sms" name="sms_consent" type="checkbox">
           <label for="f-sms">I agree to get text messages from Advenar at this number about my request. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="privacy/#texts">Privacy policy</a> and <a href="terms/">Terms</a>.</label>
         </div>
-        <div class="hp" aria-hidden="true">
-          <label for="f-company">Company site</label>
-          <input id="f-company" name="company_site" type="text" tabindex="-1" autocomplete="off">
+        <button class="btn btn--full" type="button" id="step-next"><span>Next: your business</span></button>
+      </fieldset>
+      <fieldset class="fstep" id="step-2" hidden>
+        <legend class="vh">Step 2 of 3: your business</legend>
+        <div class="field"><label for="f-business">Company name</label><input id="f-business" name="business" type="text" required autocomplete="organization"></div>
+        <div class="field"><label for="f-trade">Type of business</label>
+          <select id="f-trade" name="trade" required><option value="">Choose one</option><option>Pool builder</option><option>Pool remodeler</option><option>Pool service or repair</option><option>Other</option></select></div>
+        <div class="field"><label for="f-ads">Which best describes your ads today?</label>
+          <select id="f-ads" name="ads" required><option value="">Choose one</option><option>None right now</option><option>Facebook or Instagram</option><option>Google</option><option>Both</option><option>Not sure</option></select></div>
+        <div class="field"><label for="f-area">Main city or area you serve</label><input id="f-area" name="area" type="text" required autocomplete="address-level2"></div>
+        <div class="field"><label for="f-website">Website (optional)</label><input id="f-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></div>
+        <div class="fstep__go">
+          <button class="btn btn--full" type="submit"><span>Book a call</span></button>
+          <button class="back" type="button" id="step-back">Back</button>
         </div>
-        <button class="btn" type="submit">Book my 30 minute growth audit</button>
-        <p class="micro">About a minute. Liam reaches out to set a time.</p>
-        <p id="form-status" role="status" aria-live="polite"></p>
-      </form>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label for="f-company">Company site</label><input id="f-company" name="company_site" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="micro">About a minute, then you pick a time.</p>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="cal-wrap" hidden>
+      <p class="formcard__title formcard__title--cal" tabindex="-1" id="cal-h">Pick your time</p>
+      <p class="cal-note">Thanks. Your details are in. Choose a time below.</p>
+      <iframe id="cal-frame" title="Pick a time for your 30 minute call" data-src="https://api.leadconnectorhq.com/widget/bookings/advenar-intro-call" loading="lazy"></iframe>
     </div>
   </div>
 </section>
 
 </main>
 
-<script>
-(function(){
-  var root=document.getElementById('growth');
-  if(!root)return;
-  var rows=root.querySelectorAll('.stages li'),bars=root.querySelectorAll('.bar'),segs=root.querySelectorAll('.seg'),tips=root.querySelectorAll('.tip');
-  var card=root.querySelector('.leadcard'),lct=root.querySelector('.lc-txt'),fill=root.querySelector('.rail-fill');
-  var pulse=root.querySelector('.pulse'),pop=root.querySelector('.pop'),viz=root.querySelector('.viz');
-  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
-  if(mq.matches)return; /* static final state is the default */
-  root.classList.add('is-anim');
-  var labels=['Calling','Replied','Quoted','Nudged','Signed','Finished','Reviewed'];
-  var RH=32,step=-1,n=0,timer=null,visible=true,popT=null;
-  function setStage(i){
-    step=i;
-    for(var k=0;k<rows.length;k++){rows[k].className=k<i?'done':(k===i?'now':'');}
-    card.style.transform='translateY('+(i<0?0:i*RH)+'px)';
-    card.style.opacity=i<0?0:1;
-    if(i>=0){lct.textContent=labels[i];lct.style.animation='none';void lct.offsetWidth;lct.style.animation='';}
-    fill.style.transform='scaleY('+(i<0?0:i/(rows.length-1))+')';
-  }
-  function showJobs(c){
-    for(var k=0;k<bars.length;k++){
-      bars[k].classList.toggle('on',k<c);tips[k].classList.toggle('on',k<c);
-      bars[k].classList.toggle('new',c>0&&k===c-1);tips[k].classList.toggle('new',c>0&&k===c-1);
-      if(k>0)segs[k-1].classList.toggle('on',k<c);
-    }
-    if(c>0){
-      pulse.setAttribute('cx',tips[c-1].getAttribute('cx'));pulse.setAttribute('cy',tips[c-1].getAttribute('cy'));
-      pulse.classList.remove('go');void pulse.getBoundingClientRect();pulse.classList.add('go');
-      pop.classList.add('show');clearTimeout(popT);popT=setTimeout(function(){pop.classList.remove('show');},1300);
-    }else{pop.classList.remove('show');}
-  }
-  function tick(){
-    if(!visible){timer=setTimeout(tick,400);return;}
-    var d=440;
-    if(step<rows.length-1){
-      setStage(step+1);
-      if(step===4){n++;showJobs(n);}
-      if(step===rows.length-1)d=n>=bars.length?3200:1000;
-    }else if(n>=bars.length){
-      viz.classList.add('fade');
-      setTimeout(function(){n=0;showJobs(0);setStage(-1);viz.classList.remove('fade');},650);
-      d=1500;
-    }else{
-      setStage(-1);d=450;
-    }
-    timer=setTimeout(tick,d);
-  }
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;},{threshold:0.1}).observe(root);}
-  document.addEventListener('visibilitychange',function(){visible=!document.hidden&&visible;});
-  showJobs(0);setStage(-1);
-  timer=setTimeout(tick,600);
-})();
-
-/* "What we build": six simple cards act as a selector for one detail panel */
-(function(){
-  var sec=document.getElementById('build'),stage=document.getElementById('stage');
-  if(!sec||!stage)return;
-  var cards=[].slice.call(sec.querySelectorAll('.card'));
-  if(!cards.length)return;
-  sec.classList.add('js-feature');
-  var wide=window.matchMedia('(min-width:900px)');
-  var head=document.createElement('div');head.className='stage-head';head.setAttribute('aria-hidden','true');
-  head.innerHTML='<b></b><small>Illustration of how it works</small>';
-  stage.appendChild(head);
-  var btns=[],cur=-1;
-  cards.forEach(function(c,i){
-    var h=c.querySelector('h3'),d=c.querySelector('.detail');
-    var b=document.createElement('button');b.type='button';b.className='pick';
-    b.setAttribute('aria-controls',d.id);b.setAttribute('aria-expanded','false');
-    var t=document.createElement('span');t.textContent=h.textContent;b.appendChild(t);
-    b.insertAdjacentHTML('beforeend','<svg class="chev" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg>');
-    h.textContent='';h.appendChild(b);btns.push(b);
-    b.addEventListener('click',function(){select(i===cur&&!wide.matches?-1:i);});
-    b.addEventListener('keydown',function(e){
-      var k=e.key==='ArrowDown'?1:(e.key==='ArrowUp'?-1:0);
-      if(k){e.preventDefault();btns[(i+k+btns.length)%btns.length].focus();}
-    });
-  });
-  function place(){
-    cards.forEach(function(c,i){
-      var d=c.querySelector('.detail')||document.getElementById('detail-'+(i+1));
-      if(wide.matches&&i===cur){stage.appendChild(d);}
-      else if(d.parentNode!==c){c.appendChild(d);}
-    });
-  }
-  function select(i){
-    cur=i;
-    cards.forEach(function(c,k){
-      var on=k===i;
-      c.classList.toggle('is-open',on);
-      btns[k].setAttribute('aria-expanded',on?'true':'false');
-      document.getElementById('detail-'+(k+1)).classList.toggle('is-active',on);
-    });
-    if(i>=0)head.firstChild.textContent=cards[i].querySelector('.pick span').textContent;
-    place();
-  }
-  wide.addEventListener?wide.addEventListener('change',function(){if(wide.matches&&cur<0)select(0);else place();}):0;
-  var m=/^#build-([1-6])$/.exec(location.hash);
-  select(m?+m[1]-1:0);
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){sec.classList.toggle('is-paused',!e[0].isIntersecting);},{threshold:0.05}).observe(sec);}
-})();
-</script>
-
-
-<footer>
-  <div class="wrap">
-    <p class="brand">Advenar</p>
-    <p>Advenar HQ &middot; Tempe, Arizona &middot; Custom growth and customer relationship systems for pool companies</p>
-    <p><a href="tel:+18777110006">Call 877-711-0006</a> <a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a></p>
-    <p><a href="privacy/">Privacy Policy</a> <a href="terms/">Terms</a> &copy; 2026 Advenar</p>
-  </div>
+<footer class="foot">
+  <p class="foot__brand"><img src="img/advenar-lockup-on-light.svg" alt="Advenar" width="271" height="92" loading="lazy"></p>
+  <p class="foot__addr">Advenar HQ &middot; Tempe, Arizona &middot; Websites and ads for pool companies</p>
+  <p class="foot__links"><a href="mailto:liam@advenarhq.com">liam@advenarhq.com</a> <a href="privacy/">Privacy Policy</a> <a href="terms/">Terms</a></p>
+  <p class="foot__line"><a href="tel:+18777110006" class="nw">877-711-0006</a> is our AI phone line. Calls are recorded. &copy; 2026 Advenar</p>
 </footer>
 
-<div class="apop" id="audit-pop" hidden>
-  <div class="pop-backdrop" data-pop-close></div>
-  <div class="pop-panel" role="dialog" aria-modal="true" aria-labelledby="pop-h" aria-describedby="pop-p" tabindex="-1">
-    <h2 id="pop-h">Book your 30 minute growth audit</h2>
-    <p id="pop-p">We look at how your calls, web inquiries and new leads are handled today. No obligation.</p>
-    <button type="button" class="btn" id="pop-go">Book my growth audit</button>
-    <button type="button" class="pop-no" data-pop-close>No thanks</button>
-  </div>
-</div>
+</div><!-- /sheet -->
 
+<!-- Phone only: shows once the hero button is out of sight, hides while the booking section is on screen -->
+<div class="dock" id="mbar"><a class="btn btn--sm" href="#book"><span>Book a call</span></a></div>
 </body>
 </html>
